@@ -91,7 +91,7 @@ a:not(:has(img)):hover, a:not(:has(img)):focus-visible,
 
 .scrapbook { position: relative; min-height: 100svh; padding: 2rem var(--site-margin) 7rem; text-align: left; overflow: clip; background: #17191b; color: #eef1f3; }
 .scrapbook-header { position: sticky; top: 1.25rem; z-index: 12; display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: min(82vw, 80rem); margin: 0 auto 1rem; pointer-events: none; }
-.scrapbook h2, .scrapbook-header p { margin: 0; font: .75rem/1.4 var(--mono); letter-spacing: -.02em; }
+.scrapbook h2 { margin: 0; font: .75rem/1.4 var(--mono); letter-spacing: -.02em; white-space: nowrap; }
 .scrapbook-canvas { display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem, 3vw, 3rem); width: min(82vw, 80rem); margin: 0 auto; align-items: start; }
 .scrap { margin: 0; min-width: 0; background: transparent; }
 .scrap a { display: block; cursor: zoom-in; }
@@ -309,6 +309,7 @@ a:not(:has(img)):hover, a:not(:has(img)):focus-visible,
 .root-bus-stop { margin-bottom: clamp(8rem, 18vh, 14rem); }
 .root-bus-stop img { grid-column: 1 / -1; width: 100%; height: auto; display: block; }
 .root-logo-section { align-items: start; margin-bottom: clamp(8rem, 18vh, 14rem); }
+.root-logo-section { display: none; }
 .root-logo-mark { grid-column: 1 / 4; position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; }
 .root-logo-mark img { position: absolute; inset: -16% -14% -12%; width: 128%; height: 128%; object-fit: contain; display: block; }
 .root-logo-copy { grid-column: 4 / 7; max-width: 38rem; font: .875rem/1.6 var(--mono); letter-spacing: -.02em; }
@@ -374,6 +375,19 @@ a:not(:has(img)):hover, a:not(:has(img)):focus-visible,
 .termino-slideshow-controls { display: grid; grid-template-columns: 3rem 1fr 3rem; align-items: center; margin-top: 1rem; font: .75rem/1 var(--mono); text-align: center; }
 .termino-slideshow-controls button { height: 3rem; border: 1px solid currentColor; border-radius: 50%; background: transparent; font: inherit; cursor: pointer; }
 .termino-slideshow-controls button:hover, .termino-slideshow-controls button:focus-visible { background: var(--ink); color: var(--paper); }
+.termino-mobile { position: relative; width: min(21rem, 60vw); box-sizing: border-box; margin: 0 auto clamp(7rem, 16vh, 12rem); padding: 1.15rem .55rem 1.25rem; border: 2px solid #242526; border-radius: 2.8rem; background: #111; box-shadow: 0 1.5rem 3.5rem rgba(0,0,0,.16); }
+.termino-mobile::before { content: ''; position: absolute; z-index: 2; top: .5rem; left: 50%; width: 5rem; height: .32rem; border-radius: 999px; background: #353638; transform: translateX(-50%); }
+.termino-mobile img { width: 100%; height: auto; border-radius: 2rem; display: block; }
+.termino-web-carousel { width: 100%; overflow: hidden; margin-bottom: clamp(7rem, 16vh, 12rem); }
+.termino-web-track { width: max-content; display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); animation: termino-web-scroll 15s linear infinite; will-change: transform; }
+.termino-web-track figure { width: clamp(22rem, 52vw, 58rem); margin: 0; flex: none; }
+.termino-web-track img { width: 100%; height: auto; max-height: 75vh; object-fit: contain; display: block; }
+.termino-web-carousel:hover .termino-web-track { animation-play-state: paused; }
+.termino-motion { width: calc(50% - var(--grid-gap) / 2); margin-bottom: clamp(7rem, 16vh, 12rem); }
+.termino-motion img { width: 100%; height: auto; display: block; }
+.termino-white-posts { align-items: start; }
+.termino-white-posts img { aspect-ratio: 1; object-fit: contain; }
+@keyframes termino-web-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(calc(-50% - .5 * clamp(1rem, 2vw, 2rem)), 0, 0); } }
 .termino-print { margin-bottom: clamp(7rem, 16vh, 12rem); }
 .termino-magazine { margin-bottom: clamp(7rem, 16vh, 12rem); }
 .termino-magazine img { width: 100%; aspect-ratio: 1; object-fit: contain; background: transparent; display: block; }
@@ -384,6 +398,8 @@ a:not(:has(img)):hover, a:not(:has(img)):focus-visible,
 .termino-component-copy { display: grid; align-content: start; align-self: start; box-sizing: border-box; padding: 14.4% 0 0; font: .875rem/1.6 var(--mono); letter-spacing: -.02em; }
 .termino-component-copy p { max-width: 32rem; margin: 0; }
 .termino-artboard p { grid-column: 1 / 4; margin: 1.25rem 0 0; font: .875rem/1.6 var(--mono); letter-spacing: -.02em; }
+.termino-artboard { width: calc(50% - var(--grid-gap) / 2); }
+.termino-artboard img { aspect-ratio: 1; object-fit: contain; }
 
 .project-story-page { min-height: 100svh; padding: 4rem 1.5rem 0; background: var(--paper); color: var(--ink); transition: background-color .35s ease, color .35s ease; }
 .story-head { width: min(633px, calc(75vw - 3rem)); margin-left: calc(25vw - 1.25rem); padding-bottom: clamp(5rem, 12vh, 9rem); }
@@ -428,6 +444,7 @@ a:not(:has(img)):hover, a:not(:has(img)):focus-visible,
 
 .photo-intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); align-items: end; margin: clamp(5rem, 12vh, 9rem) 0 clamp(4rem, 10vh, 7rem); }
 .photo-intro h1 { grid-column: 1 / 8; margin: 0; font: 400 var(--page-title-size)/.98 var(--sans); letter-spacing: -.045em; }
+.photo-intro p { grid-column: 8 / 13; max-width: 36rem; margin: 0; font: .875rem/1.6 var(--mono); letter-spacing: -.02em; }
 .photo-gallery { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.7rem, 1.4vw, 1.5rem); align-items: start; padding-bottom: 5rem; }
 .photo-item { display: block; grid-column: span 4; min-width: 0; cursor: zoom-in; }
 .photo-item--four { grid-column: span 4; }
@@ -462,6 +479,7 @@ a:not(:has(img)):hover, a:not(:has(img)):focus-visible,
   .slide { min-height: 70svh; }
   .photo-intro { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2rem; margin-top: 5rem; }
   .photo-intro h1 { grid-column: 1 / -1; }
+  .photo-intro p { grid-column: 1 / -1; }
   .photo-gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .75rem; }
   .photo-item, .photo-item--four, .photo-item--five { grid-column: span 3; }
   .photo-item--seven { grid-column: 1 / -1; }
@@ -531,6 +549,18 @@ a:not(:has(img)):hover, a:not(:has(img)):focus-visible,
   .termino-instagram { grid-template-columns: 1fr; }
   .termino-instagram-copy { width: 100%; }
   .termino-component-grid { grid-template-columns: 1fr; }
+  .project-one-nav, .project-two-nav, .music-project-nav, .root-project-nav, .packaging-project-nav, .termino-project-nav { margin-bottom: 3.5rem; }
+  .project-one-split, .project-one-concept, .project-one-ticket, .project-two-logo, .project-two-mockup, .project-two-opening, .project-two-boxes, .project-two-interiors, .project-two-web, .music-project-intro, .album-project, .root-project-intro, .root-bus-stop, .root-logo-section, .root-full-image, .packaging-project-intro, .termino-project-intro, .termino-print-first, .termino-instagram, .termino-web-carousel, .termino-motion, .termino-magazine, .termino-white-posts, .termino-component-grid { margin-bottom: 4rem; }
+  .project-one-split, .project-two-opening, .music-project-intro, .root-project-intro, .root-logo-section, .packaging-project-intro, .termino-project-intro { gap: 1.5rem; }
+  .square-pair, .root-stationery { margin-bottom: 4rem; }
+  .packaging-images { row-gap: 4rem; }
+  .termino-caption { margin: 1.25rem 0 4rem; }
+  .termino-mobile { width: min(15.5rem, 66vw); margin-bottom: 4rem; border-radius: 2.2rem; }
+  .termino-mobile img { border-radius: 1.7rem; }
+  .termino-web-track { gap: .75rem; animation-duration: 12s; }
+  .termino-web-track figure { width: 82vw; }
+  .termino-motion, .termino-artboard { width: 100%; }
+  .termino-artboard p { margin-top: .75rem; }
   .music-project-page { padding: 3rem var(--site-margin) 5rem; }
   .music-project-nav, .music-project-intro, .music-project-hero, .music-project-pair, .music-project-notquite { grid-template-columns: 1fr; }
   .music-project-nav .reference-brand, .music-project-back, .music-project-intro h1, .music-project-intro > div, .music-project-hero img, .music-project-pair img:first-child, .music-project-pair img:last-child, .music-project-notquite > div, .music-project-notquite img { grid-column: 1; }
