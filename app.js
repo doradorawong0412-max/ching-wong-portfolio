@@ -23,17 +23,60 @@ const projectData = [
   { title: 'Koya Nomono', type: 'Packaging development', cover: '/assets/projects/project-05.png', route: '/project-05' },
 ]
 
+const photographyOrder = [28,30,27,29,13,1,18,7,24,3,20,11,5,22,9,16,2,25,12,6,19,4,15,23,8,17,10,26,21,14]
+const photographySizes = ['five','four','five','seven','seven','five','four','four','four','five','seven','four','four','four','seven','five','four','four','four','five','seven','four','four','four','seven','five','four','seven','four','four']
+const photographyCaptions = [
+  'Mother and Son',
+  'Getting out of here',
+  'Shanghai, 2026 March',
+  'Nanjing East Road, 2026 March',
+  '歡迎光臨, 2024 Hong Kong',
+  '台北的理髮廳, 2025 Taipei',
+  'RE2, Berlin to Cottbus',
+  '晾衫, 莘莊, 2026',
+  'At leisure. 莘莊, 2026',
+  'Confident stance. Poznan, 2025',
+  '“I snapped this photo as the flute was playing in the background. The scent of the coffee stall and the sun hitting my skin softly, I seemed like my worries would be gone for the day.” Görlitz',
+  '齊齊整整, 南翔古鎮, 2025',
+  '…',
+  '花園街, 2024',
+  '山盟海誓',
+  'Zossen, 15806',
+  '無奈, 尖沙咀, 2022',
+  'Somewhere only we know, Zossen, 15806',
+  'Lamppost in Autumn.',
+  '橋下的過客',
+  'Public Transportation and observing them is one of my favourite past times.',
+  'Mirage. Outskirts of Shanghai',
+  '大澳中秋節, 2023',
+  '…',
+  'Smoking in the Barbershop.',
+  'proximity',
+  'Man and women',
+  'The Bund, Shanghai',
+  'Going somewhere, Görlitz',
+  '尖東出口, 2021',
+]
+const photographyLocations = ['','', 'Shanghai','Shanghai','Hong Kong','Taipei','Germany','Shanghai','Shanghai','Poznan','Germany','Shanghai','','Hong Kong','','Germany','Hong Kong','Germany','','','', 'Shanghai','Hong Kong','','','','','Shanghai','Germany','Hong Kong']
+const photographyMetadata = Object.fromEntries(photographyOrder.map((number, index) => {
+  const file = `photo-${String(number).padStart(2, '0')}.jpg`
+  return [file, { caption: photographyCaptions[index], location: photographyLocations[index] }]
+}))
+
+let viewerPhotos = []
+let viewerIndex = 0
+let viewerReturnFocus = null
+
 let storyObserver
 let carouselFrame
 let carouselTimer
 let nameScrambleTimer
 let nameScrambleFrame
 let currentLanguage = localStorage.getItem('site-language') || 'en'
-
 const interfaceText = {
-  en: { nav: ['Home','Projects','Photography','About','Contact'], home: ['Projects','Photography','About','Contact'], photography: 'Photography', about: 'About', contact: 'Contact', allProjects: 'All projects', scroll: 'or scroll to see creative process', openMenu: 'Open navigation', closeMenu: 'Close navigation', closeViewer: 'Close' },
-  de: { nav: ['Start','Projekte','Fotografie','Über mich','Kontakt'], home: ['Projekte','Fotografie','Über mich','Kontakt'], photography: 'Fotografie', about: 'Über mich', contact: 'Kontakt', allProjects: 'Alle Projekte', scroll: 'oder scrollen, um den kreativen Prozess zu sehen', openMenu: 'Navigation öffnen', closeMenu: 'Navigation schließen', closeViewer: 'Schließen' },
-  zh: { nav: ['首頁','項目','攝影','關於','聯絡'], home: ['項目','攝影','關於','聯絡'], photography: '攝影', about: '關於', contact: '聯絡', allProjects: '全部項目', scroll: '向下滾動查看創作過程', openMenu: '開啟選單', closeMenu: '關閉選單', closeViewer: '關閉' },
+  en: { nav: ['Home','Projects','Photography','About','Contact'], home: ['Projects','Photography','About','Contact'], photography: 'Photography', about: 'About', contact: 'Contact', allProjects: 'All projects', scroll: 'or scroll to see creative process', creative: 'occasional outputs for fun', openMenu: 'Open navigation', closeMenu: 'Close navigation', closeViewer: 'Close', gallery: 'Gallery', index: 'Index', contactSheet: 'Contact Sheet', all: 'All', previous: 'Previous', next: 'Next', backTop: 'Back to top ↑', loading: 'Loading' },
+  de: { nav: ['Start','Projekte','Fotografie','Über mich','Kontakt'], home: ['Projekte','Fotografie','Über mich','Kontakt'], photography: 'Fotografie', about: 'Über mich', contact: 'Kontakt', allProjects: 'Alle Projekte', scroll: 'oder scrollen, um den kreativen Prozess zu sehen', creative: 'gelegentliche Arbeiten zum Spaß', openMenu: 'Navigation öffnen', closeMenu: 'Navigation schließen', closeViewer: 'Schließen', gallery: 'Galerie', index: 'Index', contactSheet: 'Kontaktbogen', all: 'Alle', previous: 'Zurück', next: 'Weiter', backTop: 'Nach oben ↑', loading: 'Laden' },
+  zh: { nav: ['首頁','項目','攝影','關於','聯絡'], home: ['項目','攝影','關於','聯絡'], photography: '攝影', about: '關於', contact: '聯絡', allProjects: '全部項目', scroll: '向下滾動查看創作過程', creative: '偶爾為樂趣而創作', openMenu: '開啟選單', closeMenu: '關閉選單', closeViewer: '關閉', gallery: '畫廊', index: '索引', contactSheet: '接觸印樣', all: '全部', previous: '上一張', next: '下一張', backTop: '回到頂部 ↑', loading: '載入中' },
 }
 
 function shell(content) {
@@ -48,37 +91,32 @@ function menu() {
     <nav class="menu-links" aria-label="Main navigation">
       <a href="/" data-link>Home</a><a href="/projects" data-link>Projects</a><a href="/photography" data-link>Photography</a><a href="/about" data-link>About</a><a href="/contact" data-link>Contact</a>
     </nav>
-    <div class="language-selector" aria-label="Language selector"><button type="button" data-language="zh">中文</button><button type="button" data-language="en">English</button><button type="button" data-language="de">Deutsch</button></div>
+    <div class="menu-settings"><div class="language-selector" aria-label="Language selector"><button type="button" data-language="zh">中文</button><button type="button" data-language="en">English</button><button type="button" data-language="de">Deutsch</button></div></div>
   </aside>`
 }
 
 function endPanel() {
-  return `<footer class="end-panel"><div><span lang="zh-Hant">婧</span><a href="https://instagram.com/elephant.3488014" target="_blank" rel="noopener">@elephant.3488014</a></div></footer>`
+  return `<footer class="end-panel"><div><span lang="zh-Hant">婧</span><a class="footer-handle" href="https://instagram.com/elephant.3488014" target="_blank" rel="noopener" aria-label="@elephant.3488014 on Instagram"><img src="/assets/headings/elephant-handle-cropped.jpg" alt="" aria-hidden="true"><b class="visually-hidden">@elephant.3488014</b></a></div></footer>`
 }
 
 function home() {
   return `<main class="page home reveal">
     <section class="home-hero">
-      <h1 class="display" data-scramble="ching.wong" aria-label="ching.wong">ching.wong</h1><p class="home-mark">婧</p>
+      <h1 class="display handwritten-title handwritten-title--home" aria-label="ching.wong"><img src="/assets/headings/ching-wong-cropped.png" alt="" aria-hidden="true"><span class="visually-hidden">ching.wong</span></h1>
       <nav class="home-nav" aria-label="Main navigation"><a href="/projects" data-link><span>Projects</span></a><a href="/photography" data-link><span>Photography</span></a><a href="/about" data-link><span>About</span></a><a href="/contact" data-link><span>Contact</span></a></nav>
       <div class="hero-scroll-cue" aria-hidden="true"><i></i><span>or scroll to see creative process</span></div>
     </section>
     <section class="scrapbook" aria-labelledby="scrapbook-title">
       <header class="scrapbook-header"><h2 id="scrapbook-title">occasional outputs for fun</h2></header>
       <div class="scrapbook-canvas">
-        <figure class="scrap scrap-01"><a href="/assets/fragments/glitch-figures.jpg" target="_blank" rel="noopener"><img src="/assets/fragments/glitch-figures.jpg" alt="Layered typographic experiment with repeated figures"></a></figure>
-        <figure class="scrap scrap-02"><a href="/assets/fragments/your-arms.png" target="_blank" rel="noopener"><img src="/assets/fragments/your-arms.png" alt="Pink typographic and illustrated composition"></a></figure>
-        <figure class="scrap scrap-03"><a href="/assets/fragments/love.jpg" target="_blank" rel="noopener"><img src="/assets/fragments/love.jpg" alt="Monochrome halftone love composition"></a></figure>
-        <figure class="scrap scrap-04"><a href="/assets/fragments/bukowski.jpg" target="_blank" rel="noopener"><img src="/assets/fragments/bukowski.jpg" alt="Experimental typographic composition inspired by Bukowski"></a></figure>
-        <figure class="scrap scrap-05"><img src="/assets/fragments/radio-green.png" alt="Generative radio graphic experiment"></figure>
-        <figure class="scrap scrap-06"><a href="/assets/fragments/radio-green.png" target="_blank" rel="noopener"><img src="/assets/fragments/radio-green.png" alt="Green and purple generative radio graphic"></a></figure>
-        <figure class="scrap scrap-07"><a href="/assets/fragments/radio-pink.png" target="_blank" rel="noopener"><img src="/assets/fragments/radio-pink.png" alt="Pink and purple generative radio graphic"></a></figure>
-        <figure class="scrap scrap-08"><a href="/assets/fragments/telltest.png" target="_blank" rel="noopener"><img src="/assets/fragments/telltest.png" alt="Blurred typographic window study"></a></figure>
-        <figure class="scrap scrap-09"><a href="/assets/fragments/yellow-city.png" target="_blank" rel="noopener"><img src="/assets/fragments/yellow-city.png" alt="Yellow and black city print study"></a></figure>
-        <figure class="scrap scrap-10"><a href="/assets/fragments/yellow-car.png" target="_blank" rel="noopener"><img src="/assets/fragments/yellow-car.png" alt="Yellow and black car print study"></a></figure>
-        <figure class="scrap scrap-11"><a href="/assets/fragments/fool-01.png" target="_blank" rel="noopener"><img src="/assets/fragments/fool-01.png" alt="Red and black graphic design study"></a></figure>
-        <figure class="scrap scrap-12"><a href="/assets/fragments/fool-02.png" target="_blank" rel="noopener"><img src="/assets/fragments/fool-02.png" alt="Experimental red and black typographic composition"></a></figure>
-        <figure class="scrap scrap-13"><a href="/assets/fragments/fool-03.png" target="_blank" rel="noopener"><img src="/assets/fragments/fool-03.png" alt="Red and black graphic poster composition"></a></figure>
+        <figure class="scrap scrap-01"><a href="/assets/fragments/bukowski.jpg" target="_blank" rel="noopener"><img src="/assets/fragments/bukowski.jpg" alt="Experimental typographic composition inspired by Bukowski"></a></figure>
+        <figure class="scrap scrap-02"><a href="/assets/fragments/yellow-city.png" target="_blank" rel="noopener"><img src="/assets/fragments/yellow-city.png" alt="Yellow and black city print study"></a></figure>
+        <figure class="scrap scrap-03"><a href="/assets/fragments/yellow-car.png" target="_blank" rel="noopener"><img src="/assets/fragments/yellow-car.png" alt="Yellow and black car print study"></a></figure>
+        <figure class="scrap scrap-04"><a href="/assets/fragments/fool-02.png" target="_blank" rel="noopener"><img src="/assets/fragments/fool-02.png" alt="Experimental red and black typographic composition"></a></figure>
+        <figure class="scrap scrap-05"><a href="/assets/fragments/fool-03.png" target="_blank" rel="noopener"><img src="/assets/fragments/fool-03.png" alt="Red and black graphic poster composition"></a></figure>
+        <figure class="scrap scrap-06"><a href="/assets/fragments/your-arms.png" target="_blank" rel="noopener"><img src="/assets/fragments/your-arms.png" alt="Cocoon typographic and illustrated composition"></a></figure>
+        <figure class="scrap scrap-07"><a href="/assets/fragments/glitch-figures.jpg" target="_blank" rel="noopener"><img src="/assets/fragments/glitch-figures.jpg" alt="Layered Chinese typographic experiment with repeated figures"></a></figure>
+        <figure class="scrap scrap-08 scrap-love"><a href="/assets/fragments/love.png" target="_blank" rel="noopener"><img src="/assets/fragments/love.png" alt="Monochrome halftone love composition"></a></figure>
       </div>
     </section>
     ${endPanel()}
@@ -86,7 +124,9 @@ function home() {
 }
 
 function projects() {
-  return `<main class="project-index-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><a class="gallery-brand" href="/" data-link>ching.wong</a><section class="project-index" aria-label="Selected projects" tabindex="0">${projectData.map(p => `<article class="project-index-row ${p.coverClass || ''}"><a href="${p.route}" data-link aria-label="Open ${p.title}"><img src="${p.cover}" alt="${p.title} project preview"><span class="project-index-meta"><strong>${p.title}</strong><small>${p.type}</small></span></a></article>`).join('')}</section></main>${menu()}`
+  const gallery = projectData.map(p => `<article class="project-index-row ${p.coverClass || ''}"><a href="${p.route}" data-link data-project-link aria-label="Open ${p.title}"><img src="${p.cover}" alt="${p.title} project preview"><span class="project-index-meta"><strong>${p.title}</strong><small>${p.type}</small></span></a></article>`).join('')
+  const index = projectData.map(p => `<a class="project-text-row" href="${p.route}" data-link data-project-link><span>${p.title}</span><small>${p.type}</small><img src="${p.cover}" alt="" aria-hidden="true"></a>`).join('')
+  return `<main class="project-index-page reveal" data-project-view="gallery"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><a class="gallery-brand" href="/" data-link>ching.wong</a><div class="view-toggle project-view-toggle" aria-label="Project view"><button type="button" data-project-view="gallery" aria-pressed="true">Gallery</button><span>/</span><button type="button" data-project-view="index" aria-pressed="false">Index</button></div><section class="project-index" aria-label="Selected projects" tabindex="0">${gallery}</section><section class="project-text-index" aria-label="Project index">${index}</section></main>${menu()}`
 }
 
 function terminoProject() {
@@ -138,21 +178,22 @@ function projectDetail(number) {
 }
 
 function photography() {
-  const order = [28,30,27,29,13,1,18,7,24,3,20,11,5,22,9,16,2,25,12,6,19,4,15,23,8,17,10,26,21,14]
-  const sizes = ['five','four','five','seven','seven','five','four','four','four','five','seven','four','four','four','seven','five','four','four','four','five','seven','four','four','four','seven','five','four','seven','four','four']
-  const photos = order.map((number, index) => {
+  const photos = photographyOrder.map((number, index) => {
     const file = String(number).padStart(2, '0')
-    return `<a class="photo-item photo-item--${sizes[index]}" href="/assets/photography/photo-${file}.jpg" target="_blank" rel="noopener"><img src="/assets/photography/photo-${file}.jpg" alt="Photography study ${String(index + 1).padStart(2, '0')}" loading="lazy"></a>`
+    const filename = `photo-${file}.jpg`
+    const metadata = photographyMetadata[filename]
+    return `<figure class="photo-item photo-item--${photographySizes[index]}" data-location="${metadata.location}"><a href="/assets/photography/${filename}" target="_blank" rel="noopener" data-photo-file="${filename}"><img src="/assets/photography/${filename}" alt="${metadata.caption || 'Untitled photograph'}" loading="lazy"></a>${metadata.caption ? `<figcaption class="photo-caption">${metadata.caption}</figcaption>` : '<figcaption class="photo-caption" aria-hidden="true"></figcaption>'}</figure>`
   }).join('')
-  return shell(`<section class="photo-intro"><h1>Photography</h1></section><section class="photo-gallery" aria-label="Photography collection">${photos}</section>`)
+  const locations = [...new Set(Object.values(photographyMetadata).map(item => item.location).filter(Boolean))]
+  return shell(`<section class="photo-intro"><h1 class="handwritten-title"><img src="/assets/headings/photography.png" alt="" aria-hidden="true"><span class="heading-label visually-hidden">Photography</span></h1><div class="photo-controls"><div class="view-toggle" aria-label="Photography view"><button type="button" data-photo-view="gallery" aria-pressed="true">Gallery</button><span>/</span><button type="button" data-photo-view="contact" aria-pressed="false">Contact Sheet</button></div><div class="photo-filters" aria-label="Filter photographs by location"><button type="button" data-photo-filter="all" aria-pressed="true">All</button>${locations.map(location => `<button type="button" data-photo-filter="${location}" aria-pressed="false">${location}</button>`).join('')}</div></div></section><section class="photo-gallery" data-photo-view="gallery" aria-label="Photography collection">${photos}</section>`)
 }
 
 function about() {
-  return `<main class="reference-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><div class="reference-column"><a class="reference-brand" href="/" data-link>ching.wong</a><h1 class="reference-title">About</h1><div class="reference-body"><p>Communication Design</p><p>Hong Kong / Berlin</p><p>Observation Driven</p><p>Curious…</p><a class="cv-link" href="/assets/Ching-Wong-CV.pdf" target="_blank" rel="noopener">curriculum vitae</a></div></div></main>${menu()}`
+  return `<main class="reference-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><div class="reference-column"><a class="reference-brand" href="/" data-link>ching.wong</a><h1 class="reference-title handwritten-title handwritten-title--paper"><img src="/assets/headings/about.jpg" alt="" aria-hidden="true"><span class="heading-label visually-hidden">About</span></h1><div class="reference-body"><p>Communication Design</p><p>Hong Kong / Berlin</p><p>Observation Driven</p><p>Curious…</p><a class="cv-link" href="/assets/Ching-Wong-CV.pdf" target="_blank" rel="noopener">curriculum vitae</a></div></div></main>${menu()}`
 }
 
 function contact() {
-  return `<main class="reference-page contact-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><div class="reference-column"><a class="reference-brand" href="/" data-link>ching.wong</a><h1 class="reference-title">Contact</h1><div class="contact-details"><a href="mailto:doradorawong0412@gmail.com">doradorawong0412@gmail.com</a><span>+49 015214372828 / +852 6799 3155</span><a href="https://instagram.com/elephant.3488014" target="_blank" rel="noopener">@elephant.3488014</a></div><div class="contact-conversation"><p class="message incoming">Send me a message</p><form class="message-form outgoing" aria-label="Send Ching a message"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="3" required></textarea></label><button type="submit">Send</button></form></div></div></main>${menu()}`
+  return `<main class="reference-page contact-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><div class="reference-column"><a class="reference-brand" href="/" data-link>ching.wong</a><h1 class="reference-title handwritten-title handwritten-title--paper"><img src="/assets/headings/contact.jpg" alt="" aria-hidden="true"><span class="heading-label visually-hidden">Contact</span></h1><div class="contact-details"><a href="mailto:doradorawong0412@gmail.com">doradorawong0412@gmail.com</a><span>+49 015214372828 / +852 6799 3155</span><a href="https://instagram.com/elephant.3488014" target="_blank" rel="noopener">@elephant.3488014</a></div><div class="contact-conversation"><p class="message incoming">Send me a message</p><form class="message-form outgoing" aria-label="Send Ching a message"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="3" required></textarea></label><button type="submit">Send</button></form></div></div></main>${menu()}`
 }
 
 function normalize(path) {
@@ -176,11 +217,23 @@ function render() {
   document.getElementById('app').innerHTML = view()
   const musicIntro = document.querySelector('.music-project-intro > div p:last-child')
   if (musicIntro) musicIntro.textContent = 'I think the way music makes me feel is my biggest inspiration.'
+  const musicHeading = document.querySelector('.music-project-intro h1')
+  if (musicHeading) {
+    musicHeading.className = 'handwritten-title handwritten-title--paper'
+    musicHeading.innerHTML = '<img src="/assets/headings/music-graphics-cropped.jpg" alt="" aria-hidden="true"><span class="visually-hidden">Music Graphics</span>'
+  }
   const photoIntro = document.querySelector('.photo-intro')
   if (photoIntro) photoIntro.insertAdjacentHTML('beforeend', '<p>Learning when to press the shutter has also taught me what to keep and what to take away.</p>')
+  const photoHeadingImage = document.querySelector('.photo-intro .handwritten-title img')
+  if (photoHeadingImage) photoHeadingImage.src = '/assets/headings/photography-cropped.png'
+  const referenceHeadingImage = document.querySelector('.reference-title img')
+  if (referenceHeadingImage && path === '/about') referenceHeadingImage.src = '/assets/headings/about-cropped.jpg'
+  if (referenceHeadingImage && path === '/contact') referenceHeadingImage.src = '/assets/headings/contact-cropped.jpg'
   const terminoMobile = document.querySelector('.termino-mobile')
   const terminoPhysical = document.querySelector('.termino-print-first')
   if (terminoMobile && terminoPhysical) terminoPhysical.before(terminoMobile)
+  if (/^\/project-0[1-6]$/.test(path)) appendProjectNavigation(Number(path.slice(-1)))
+  document.getElementById('app').insertAdjacentHTML('beforeend', '<button class="back-to-top" type="button">Back to top ↑</button><span class="loading-indicator" role="status" aria-live="polite">Loading</span>')
   applyBasePath()
   document.title = path === '/' ? 'ching.wong' : `${path.slice(1).replaceAll('-', ' ')} — ching.wong`
   bind()
@@ -188,7 +241,32 @@ function render() {
   initStory()
   initProjectCarousel()
   initNameScramble()
-  window.scrollTo(0, 0)
+  initLoadingIndicator()
+  if (path === '/projects') {
+    requestAnimationFrame(() => {
+      const index = document.querySelector('.project-index')
+      if (index) index.scrollLeft = Number(sessionStorage.getItem('project-scroll-left') || 0)
+    })
+  } else window.scrollTo(0, 0)
+}
+
+function appendProjectNavigation(currentNumber) {
+  const currentIndex = projectData.findIndex(project => project.route === `/project-0${currentNumber}`)
+  if (currentIndex < 0) return
+  const previous = projectData[(currentIndex - 1 + projectData.length) % projectData.length]
+  const next = projectData[(currentIndex + 1) % projectData.length]
+  document.querySelector('main')?.insertAdjacentHTML('beforeend', `<nav class="project-pagination" aria-label="Adjacent projects"><a href="${previous.route}" data-link data-project-link><span>Previous</span><strong>${previous.title}</strong><small>${previous.type}</small><img src="${previous.cover}" alt="" aria-hidden="true"></a><a href="${next.route}" data-link data-project-link><span>Next</span><strong>${next.title}</strong><small>${next.type}</small><img src="${next.cover}" alt="" aria-hidden="true"></a></nav>`)
+}
+
+function initLoadingIndicator() {
+  const indicator = document.querySelector('.loading-indicator')
+  const pending = [...document.querySelectorAll('main img')].filter(image => !image.complete)
+  if (!indicator || !pending.length) return indicator?.classList.remove('is-visible')
+  indicator.classList.add('is-visible')
+  Promise.all(pending.map(image => new Promise(resolve => {
+    image.addEventListener('load', resolve, { once: true })
+    image.addEventListener('error', resolve, { once: true })
+  }))).then(() => indicator.classList.remove('is-visible'))
 }
 
 function applyLanguage() {
@@ -196,12 +274,44 @@ function applyLanguage() {
   document.documentElement.lang = currentLanguage === 'zh' ? 'zh-Hant' : currentLanguage
   document.querySelectorAll('.menu-links a').forEach((link, index) => { link.textContent = text.nav[index] })
   document.querySelectorAll('.home-nav a span').forEach((label, index) => { label.textContent = text.home[index] })
-  document.querySelector('.photo-intro h1')?.replaceChildren(text.photography)
+  const photoHeading = document.querySelector('.photo-intro h1')
+  if (photoHeading) {
+    photoHeading.setAttribute('aria-label', text.photography)
+    const label = photoHeading.querySelector('.heading-label')
+    if (label) label.textContent = text.photography
+  }
   const title = document.querySelector('.reference-title')
-  if (title) title.textContent = document.body.dataset.page === 'about' ? text.about : text.contact
+  if (title) {
+    const titleText = document.body.dataset.page === 'about' ? text.about : text.contact
+    title.setAttribute('aria-label', titleText)
+    const label = title.querySelector('.heading-label')
+    if (label) label.textContent = titleText
+  }
   document.querySelectorAll('.project-one-back, .project-two-back, .music-project-back, .root-project-back, .packaging-project-back, .termino-project-back').forEach(link => { link.textContent = text.allProjects })
   const scrollLabel = document.querySelector('.hero-scroll-cue span')
   if (scrollLabel) scrollLabel.textContent = text.scroll
+  const creativeLabel = document.querySelector('.scrapbook-header h2')
+  if (creativeLabel) creativeLabel.textContent = text.creative
+  const galleryControl = document.querySelector('button[data-photo-view="gallery"]')
+  const contactControl = document.querySelector('button[data-photo-view="contact"]')
+  if (galleryControl) galleryControl.textContent = text.gallery
+  if (contactControl) contactControl.textContent = text.contactSheet
+  const projectGalleryControl = document.querySelector('button[data-project-view="gallery"]')
+  const projectIndexControl = document.querySelector('button[data-project-view="index"]')
+  if (projectGalleryControl) projectGalleryControl.textContent = text.gallery
+  if (projectIndexControl) projectIndexControl.textContent = text.index
+  const allFilter = document.querySelector('[data-photo-filter="all"]')
+  if (allFilter) allFilter.textContent = text.all
+  document.querySelectorAll('.project-pagination a:first-child > span').forEach(label => { label.textContent = text.previous })
+  document.querySelectorAll('.project-pagination a:last-child > span').forEach(label => { label.textContent = text.next })
+  const backTop = document.querySelector('.back-to-top')
+  if (backTop) backTop.textContent = text.backTop
+  const loading = document.querySelector('.loading-indicator')
+  if (loading) loading.textContent = text.loading
+  const viewerPrev = document.querySelector('.image-viewer-prev')
+  const viewerNext = document.querySelector('.image-viewer-next')
+  if (viewerPrev) viewerPrev.textContent = `← ${text.previous}`
+  if (viewerNext) viewerNext.textContent = `${text.next} →`
   const menuButton = document.querySelector('.menu-button')
   if (menuButton) menuButton.setAttribute('aria-label', document.body.classList.contains('menu-open') ? text.closeMenu : text.openMenu)
   const closeButton = document.querySelector('.image-viewer-close')
@@ -277,6 +387,10 @@ function initNameScramble() {
 function bind() {
   document.querySelectorAll('[data-link]').forEach(link => link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (link.matches('[data-project-link]')) {
+      const projectIndex = document.querySelector('.project-index')
+      if (projectIndex) sessionStorage.setItem('project-scroll-left', String(projectIndex.scrollLeft))
+    }
     event.preventDefault(); history.pushState({}, '', link.getAttribute('href')); closeMenu(); render()
   }))
   document.querySelectorAll('.menu-button').forEach(button => button.addEventListener('click', toggleMenu))
@@ -285,10 +399,46 @@ function bind() {
     localStorage.setItem('site-language', currentLanguage)
     applyLanguage()
   }))
-  document.querySelectorAll('.scrap a, .photo-item').forEach(link => link.addEventListener('click', event => {
+  document.querySelectorAll('.scrap a').forEach(link => link.addEventListener('click', event => {
     event.preventDefault()
-    openImageViewer(link.getAttribute('href'), link.querySelector('img')?.alt || '')
+    viewerPhotos = [{ src: link.getAttribute('href'), alt: link.querySelector('img')?.alt || '', caption: '' }]
+    viewerIndex = 0
+    openImageViewer(link)
   }))
+  const photoLinks = [...document.querySelectorAll('.photo-item a')]
+  viewerPhotos = photoLinks.map(link => {
+    const filename = link.dataset.photoFile
+    return { src: link.getAttribute('href'), alt: link.querySelector('img')?.alt || '', caption: photographyMetadata[filename]?.caption || '', filename }
+  })
+  photoLinks.forEach((link, index) => link.addEventListener('click', event => {
+    event.preventDefault()
+    viewerIndex = index
+    openImageViewer(link)
+  }))
+  document.querySelectorAll('button[data-project-view]').forEach(button => button.addEventListener('click', () => {
+    const view = button.dataset.projectView
+    const page = document.querySelector('.project-index-page')
+    if (!page || !['gallery','index'].includes(view)) return
+    page.dataset.projectView = view
+    document.querySelectorAll('button[data-project-view]').forEach(control => control.setAttribute('aria-pressed', String(control === button)))
+  }))
+  document.querySelectorAll('button[data-photo-view]').forEach(button => button.addEventListener('click', () => {
+    const view = button.dataset.photoView
+    document.querySelector('.photo-gallery')?.setAttribute('data-photo-view', view)
+    document.querySelectorAll('button[data-photo-view]').forEach(control => control.setAttribute('aria-pressed', String(control === button)))
+  }))
+  document.querySelectorAll('[data-photo-filter]').forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.photoFilter
+    document.querySelectorAll('.photo-item').forEach(item => { item.hidden = filter !== 'all' && item.dataset.location !== filter })
+    document.querySelectorAll('[data-photo-filter]').forEach(control => control.setAttribute('aria-pressed', String(control === button)))
+  }))
+  const topButton = document.querySelector('.back-to-top')
+  if (topButton) {
+    const updateTopButton = () => topButton.classList.toggle('is-visible', scrollY > innerHeight * 1.2)
+    addEventListener('scroll', updateTopButton, { passive: true })
+    updateTopButton()
+    topButton.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
+  }
   document.querySelectorAll('.audio-play').forEach(button => button.addEventListener('click', () => {
     const player = button.closest('.web-player')
     const playing = player.classList.toggle('is-playing')
@@ -314,7 +464,7 @@ function bind() {
   }))
 }
 
-function openImageViewer(src, alt) {
+function openImageViewer(trigger) {
   let viewer = document.querySelector('.image-viewer')
   if (!viewer) {
     viewer = document.createElement('div')
@@ -322,26 +472,58 @@ function openImageViewer(src, alt) {
     viewer.setAttribute('role', 'dialog')
     viewer.setAttribute('aria-modal', 'true')
     viewer.setAttribute('aria-label', 'Image viewer')
-    viewer.innerHTML = `<button class="image-viewer-close" type="button" aria-label="Close image viewer">Close</button><img alt="">`
+    viewer.innerHTML = `<button class="image-viewer-close" type="button" aria-label="Close image viewer">Close</button><figure class="image-viewer-media"><img alt=""><figcaption></figcaption></figure><button class="image-viewer-nav image-viewer-prev" type="button">← Previous</button><button class="image-viewer-nav image-viewer-next" type="button">Next →</button>`
     viewer.addEventListener('click', event => {
       if (event.target === viewer || event.target.closest('.image-viewer-close')) closeImageViewer()
     })
+    viewer.querySelector('.image-viewer-prev').addEventListener('click', () => navigateImageViewer(-1))
+    viewer.querySelector('.image-viewer-next').addEventListener('click', () => navigateImageViewer(1))
+    let touchStartX = 0
+    viewer.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX }, { passive: true })
+    viewer.addEventListener('touchend', event => {
+      const delta = event.changedTouches[0].clientX - touchStartX
+      if (Math.abs(delta) > 45 && viewerPhotos.length > 1) navigateImageViewer(delta > 0 ? -1 : 1)
+    }, { passive: true })
     document.body.appendChild(viewer)
   }
-  viewer.querySelector('img').src = src
-  viewer.querySelector('img').alt = alt
+  viewerReturnFocus = trigger
+  updateImageViewer()
+  applyLanguage()
   viewer.classList.add('is-open')
   document.body.classList.add('viewer-open')
   viewer.querySelector('.image-viewer-close').focus()
   if (!document.body.dataset.viewerKeyboard) {
     document.body.dataset.viewerKeyboard = 'true'
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeImageViewer() })
+    document.addEventListener('keydown', event => {
+      if (!document.querySelector('.image-viewer.is-open')) return
+      if (event.key === 'Escape') closeImageViewer()
+      if (event.key === 'ArrowLeft') navigateImageViewer(-1)
+      if (event.key === 'ArrowRight') navigateImageViewer(1)
+    })
   }
+}
+
+function updateImageViewer() {
+  const viewer = document.querySelector('.image-viewer')
+  const photo = viewerPhotos[viewerIndex]
+  if (!viewer || !photo) return
+  const image = viewer.querySelector('img')
+  image.src = photo.src
+  image.alt = photo.alt
+  viewer.querySelector('figcaption').textContent = photo.caption
+  viewer.classList.toggle('has-navigation', viewerPhotos.length > 1)
+}
+
+function navigateImageViewer(direction) {
+  if (viewerPhotos.length < 2) return
+  viewerIndex = (viewerIndex + direction + viewerPhotos.length) % viewerPhotos.length
+  updateImageViewer()
 }
 
 function closeImageViewer() {
   document.querySelector('.image-viewer')?.classList.remove('is-open')
   document.body.classList.remove('viewer-open')
+  viewerReturnFocus?.focus()
 }
 
 function initStory() {
@@ -363,6 +545,9 @@ function initCursor() {
   const cursor = document.createElement('div')
   cursor.className = 'ink-cursor'
   cursor.setAttribute('aria-hidden', 'true')
+  const label = document.createElement('span')
+  label.className = 'cursor-label'
+  cursor.appendChild(label)
   const dots = Array.from({ length: 1 }, (_, i) => {
     const dot = document.createElement('i')
     dot.className = 'cursor-dot'
@@ -381,7 +566,13 @@ function initCursor() {
     cursor.classList.add('is-visible')
   })
   addEventListener('pointerleave', () => cursor.classList.remove('is-visible'))
-  document.addEventListener('pointerover', event => cursor.classList.toggle('is-link', Boolean(event.target.closest('a, button'))))
+  document.addEventListener('pointerover', event => {
+    const target = event.target
+    const contextualLabel = target.closest('.image-viewer-close') ? 'CLOSE' : target.closest('.photo-item a, .scrap a') ? 'VIEW' : target.closest('[data-project-link]') ? 'OPEN' : target.closest('.project-index, .termino-web-carousel') ? 'DRAG' : ''
+    label.textContent = contextualLabel
+    cursor.classList.toggle('has-label', Boolean(contextualLabel))
+    cursor.classList.toggle('is-link', Boolean(target.closest('a, button')))
+  })
   const animate = () => {
     let leaderX = targetX
     let leaderY = targetY
@@ -393,6 +584,7 @@ function initCursor() {
       leaderX = dot.x
       leaderY = dot.y
     })
+    label.style.transform = `translate3d(${targetX + 14}px, ${targetY + 14}px, 0)`
     requestAnimationFrame(animate)
   }
   animate()
