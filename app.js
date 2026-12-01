@@ -17,7 +17,7 @@ const routes = {
 const projectData = [
   { title: 'TERMINO.GMBH', type: 'Identity development', cover: '/assets/termino/tape.jpg', route: '/project-06' },
   { title: 'Terracotta Army Museum', type: 'Identity', cover: '/assets/project-one/qin-transparent.png', coverClass: 'logo-cover', route: '/project-01' },
-  { title: 'Music Graphics', type: 'Graphic design', cover: '/assets/projects/project-03.png', route: '/project-03' },
+  { title: 'Music Graphics', type: 'Graphic design', cover: '/assets/music-graphics/chinese-cd-transparent.png', coverClass: 'transparent-cover', route: '/project-03' },
   { title: 'Solely', type: 'Brand identity', cover: '/assets/projects/project-02-upscaled.png', route: '/project-02' },
   { title: 'Root Theory', type: 'Brand identity', cover: '/assets/projects/project-04-uniform.png', route: '/project-04' },
   { title: 'Koya Nomono', type: 'Packaging development', cover: '/assets/projects/project-05.png', route: '/project-05' },
@@ -57,7 +57,7 @@ const photographyCaptions = [
   'Going somewhere, Görlitz',
   '尖東出口, 2021',
 ]
-const photographyLocations = ['','', 'Shanghai','Shanghai','Hong Kong','Taipei','Germany','Shanghai','Shanghai','Poznan','Germany','Shanghai','','Hong Kong','','Germany','Hong Kong','Germany','','','', 'Shanghai','Hong Kong','','','','','Shanghai','Germany','Hong Kong']
+const photographyLocations = ['','', 'Shanghai','Shanghai','Hong Kong','Taipei','Berlin','Shanghai','Shanghai','Poznan','Görlitz','Shanghai','','Hong Kong','','Zossen','Hong Kong','Zossen','','','', 'Shanghai','Hong Kong','','','','','Shanghai','Görlitz','Hong Kong']
 const photographyMetadata = Object.fromEntries(photographyOrder.map((number, index) => {
   const file = `photo-${String(number).padStart(2, '0')}.jpg`
   return [file, { caption: photographyCaptions[index], location: photographyLocations[index] }]
@@ -96,13 +96,13 @@ function menu() {
 }
 
 function endPanel() {
-  return `<footer class="end-panel"><div><span lang="zh-Hant">婧</span><a class="footer-handle" href="https://instagram.com/elephant.3488014" target="_blank" rel="noopener" aria-label="@elephant.3488014 on Instagram"><img src="/assets/headings/elephant-handle-cropped.jpg" alt="" aria-hidden="true"><b class="visually-hidden">@elephant.3488014</b></a></div></footer>`
+  return `<footer class="end-panel"><div><span lang="zh-Hant">婧</span><a class="footer-handle" href="https://instagram.com/elephant.3488014" target="_blank" rel="noopener">@elephant.3488014</a></div></footer>`
 }
 
 function home() {
   return `<main class="page home reveal">
     <section class="home-hero">
-      <h1 class="display handwritten-title handwritten-title--home" aria-label="ching.wong"><img src="/assets/headings/ching-wong-cropped.png" alt="" aria-hidden="true"><span class="visually-hidden">ching.wong</span></h1>
+      <h1 class="display home-title" data-scramble="ching.wong">ching.wong</h1>
       <nav class="home-nav" aria-label="Main navigation"><a href="/projects" data-link><span>Projects</span></a><a href="/photography" data-link><span>Photography</span></a><a href="/about" data-link><span>About</span></a><a href="/contact" data-link><span>Contact</span></a></nav>
       <div class="hero-scroll-cue" aria-hidden="true"><i></i><span>or scroll to see creative process</span></div>
     </section>
@@ -185,15 +185,15 @@ function photography() {
     return `<figure class="photo-item photo-item--${photographySizes[index]}" data-location="${metadata.location}"><a href="/assets/photography/${filename}" target="_blank" rel="noopener" data-photo-file="${filename}"><img src="/assets/photography/${filename}" alt="${metadata.caption || 'Untitled photograph'}" loading="lazy"></a>${metadata.caption ? `<figcaption class="photo-caption">${metadata.caption}</figcaption>` : '<figcaption class="photo-caption" aria-hidden="true"></figcaption>'}</figure>`
   }).join('')
   const locations = [...new Set(Object.values(photographyMetadata).map(item => item.location).filter(Boolean))]
-  return shell(`<section class="photo-intro"><h1 class="handwritten-title"><img src="/assets/headings/photography.png" alt="" aria-hidden="true"><span class="heading-label visually-hidden">Photography</span></h1><div class="photo-controls"><div class="view-toggle" aria-label="Photography view"><button type="button" data-photo-view="gallery" aria-pressed="true">Gallery</button><span>/</span><button type="button" data-photo-view="contact" aria-pressed="false">Contact Sheet</button></div><div class="photo-filters" aria-label="Filter photographs by location"><button type="button" data-photo-filter="all" aria-pressed="true">All</button>${locations.map(location => `<button type="button" data-photo-filter="${location}" aria-pressed="false">${location}</button>`).join('')}</div></div></section><section class="photo-gallery" data-photo-view="gallery" aria-label="Photography collection">${photos}</section>`)
+  return shell(`<section class="photo-intro"><h1 class="editorial-title"><span class="heading-label">Photography</span></h1><div class="photo-controls"><div class="view-toggle" aria-label="Photography view"><button type="button" data-photo-view="gallery" aria-pressed="true">Gallery</button><span>/</span><button type="button" data-photo-view="contact" aria-pressed="false">Contact Sheet</button></div><div class="photo-filters" aria-label="Filter photographs by location"><button type="button" data-photo-filter="all" aria-pressed="true">All</button>${locations.map(location => `<button type="button" data-photo-filter="${location}" aria-pressed="false">${location}</button>`).join('')}</div></div></section><section class="photo-gallery" data-photo-view="gallery" aria-label="Photography collection">${photos}</section>`)
 }
 
 function about() {
-  return `<main class="reference-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><div class="reference-column"><a class="reference-brand" href="/" data-link>ching.wong</a><h1 class="reference-title handwritten-title handwritten-title--paper"><img src="/assets/headings/about.jpg" alt="" aria-hidden="true"><span class="heading-label visually-hidden">About</span></h1><div class="reference-body"><p>Communication Design</p><p>Hong Kong / Berlin</p><p>Observation Driven</p><p>Curious…</p><a class="cv-link" href="/assets/Ching-Wong-CV.pdf" target="_blank" rel="noopener">curriculum vitae</a></div></div></main>${menu()}`
+  return `<main class="reference-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><div class="reference-column"><a class="reference-brand" href="/" data-link>ching.wong</a><h1 class="reference-title editorial-title"><span class="heading-label">About</span></h1><div class="reference-body"><p>Communication Design</p><p>Hong Kong / Berlin</p><p>Observation Driven</p><p>Curious…</p><a class="cv-link" href="/assets/Ching-Wong-CV.pdf" target="_blank" rel="noopener">curriculum vitae</a></div></div></main>${menu()}`
 }
 
 function contact() {
-  return `<main class="reference-page contact-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><div class="reference-column"><a class="reference-brand" href="/" data-link>ching.wong</a><h1 class="reference-title handwritten-title handwritten-title--paper"><img src="/assets/headings/contact.jpg" alt="" aria-hidden="true"><span class="heading-label visually-hidden">Contact</span></h1><div class="contact-details"><a href="mailto:doradorawong0412@gmail.com">doradorawong0412@gmail.com</a><span>+49 015214372828 / +852 6799 3155</span><a href="https://instagram.com/elephant.3488014" target="_blank" rel="noopener">@elephant.3488014</a></div><div class="contact-conversation"><p class="message incoming">Send me a message</p><form class="message-form outgoing" aria-label="Send Ching a message"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="3" required></textarea></label><button type="submit">Send</button></form></div></div></main>${menu()}`
+  return `<main class="reference-page contact-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><div class="reference-column"><a class="reference-brand" href="/" data-link>ching.wong</a><h1 class="reference-title editorial-title"><span class="heading-label">Contact</span></h1><div class="contact-details"><a href="mailto:doradorawong0412@gmail.com">doradorawong0412@gmail.com</a><span>+49 015214372828 / +852 6799 3155</span><a href="https://instagram.com/elephant.3488014" target="_blank" rel="noopener">@elephant.3488014</a></div><div class="contact-conversation"><p class="message incoming">Send me a message</p><form class="message-form outgoing" aria-label="Send Ching a message"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="3" required></textarea></label><button type="submit">Send</button></form></div></div></main>${menu()}`
 }
 
 function normalize(path) {
@@ -219,16 +219,11 @@ function render() {
   if (musicIntro) musicIntro.textContent = 'I think the way music makes me feel is my biggest inspiration.'
   const musicHeading = document.querySelector('.music-project-intro h1')
   if (musicHeading) {
-    musicHeading.className = 'handwritten-title handwritten-title--paper'
-    musicHeading.innerHTML = '<img src="/assets/headings/music-graphics-cropped.jpg" alt="" aria-hidden="true"><span class="visually-hidden">Music Graphics</span>'
+    musicHeading.className = 'editorial-title'
+    musicHeading.textContent = 'Music Graphics'
   }
   const photoIntro = document.querySelector('.photo-intro')
   if (photoIntro) photoIntro.insertAdjacentHTML('beforeend', '<p>Learning when to press the shutter has also taught me what to keep and what to take away.</p>')
-  const photoHeadingImage = document.querySelector('.photo-intro .handwritten-title img')
-  if (photoHeadingImage) photoHeadingImage.src = '/assets/headings/photography-cropped.png'
-  const referenceHeadingImage = document.querySelector('.reference-title img')
-  if (referenceHeadingImage && path === '/about') referenceHeadingImage.src = '/assets/headings/about-cropped.jpg'
-  if (referenceHeadingImage && path === '/contact') referenceHeadingImage.src = '/assets/headings/contact-cropped.jpg'
   const terminoMobile = document.querySelector('.termino-mobile')
   const terminoPhysical = document.querySelector('.termino-print-first')
   if (terminoMobile && terminoPhysical) terminoPhysical.before(terminoMobile)
