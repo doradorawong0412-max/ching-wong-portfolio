@@ -68,6 +68,7 @@ let viewerIndex = 0
 let viewerReturnFocus = null
 
 let storyObserver
+let projectRevealObserver
 let carouselFrame
 let carouselTimer
 let nameScrambleTimer
@@ -102,6 +103,7 @@ function endPanel() {
 function home() {
   return `<main class="page home reveal">
     <section class="home-hero">
+      <div class="home-hero-carousel" aria-hidden="true"><img src="/assets/photography/photo-28.jpg" alt=""><img src="/assets/photography/photo-30.jpg" alt=""><img src="/assets/photography/photo-27.jpg" alt=""><img src="/assets/photography/photo-29.jpg" alt=""><img src="/assets/photography/photo-13.jpg" alt=""><img src="/assets/photography/photo-01.jpg" alt=""><img src="/assets/photography/photo-18.jpg" alt=""><img src="/assets/photography/photo-07.jpg" alt=""></div>
       <h1 class="display home-title" data-scramble="ching.wong">ching.wong</h1>
       <nav class="home-nav" aria-label="Main navigation"><a href="/projects" data-link><span>Projects</span></a><a href="/photography" data-link><span>Photography</span></a><a href="/about" data-link><span>About</span></a><a href="/contact" data-link><span>Contact</span></a></nav>
       <div class="hero-scroll-cue" aria-hidden="true"><i></i><span>or scroll to see creative process</span></div>
@@ -124,9 +126,9 @@ function home() {
 }
 
 function projects() {
-  const gallery = projectData.map(p => `<article class="project-index-row ${p.coverClass || ''}"><a href="${p.route}" data-link data-project-link aria-label="Open ${p.title}"><img src="${p.cover}" alt="${p.title} project preview"><span class="project-index-meta"><strong>${p.title}</strong><small>${p.type}</small></span></a></article>`).join('')
+  const gallery = projectData.map((p, index) => `<article class="project-index-row project-index-row-${index + 1} ${p.coverClass || ''}"><a href="${p.route}" data-link data-project-link aria-label="Open ${p.title}"><img src="${p.cover}" alt="${p.title} project preview"><span class="project-index-meta"><strong>${p.title}</strong><small>${p.type}</small></span></a></article>`).join('')
   const index = projectData.map(p => `<a class="project-text-row" href="${p.route}" data-link data-project-link><span>${p.title}</span><small>${p.type}</small><img src="${p.cover}" alt="" aria-hidden="true"></a>`).join('')
-  return `<main class="project-index-page reveal" data-project-view="gallery"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><a class="gallery-brand" href="/" data-link>ching.wong</a><div class="view-toggle project-view-toggle" aria-label="Project view"><button type="button" data-project-view="gallery" aria-pressed="true">Gallery</button><span>/</span><button type="button" data-project-view="index" aria-pressed="false">Index</button></div><section class="project-index" aria-label="Selected projects" tabindex="0">${gallery}</section><section class="project-text-index" aria-label="Project index">${index}</section></main>${menu()}`
+  return `<main class="project-index-page reveal" data-project-view="gallery"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><a class="gallery-brand" href="/" data-link>ching.wong</a><div class="view-toggle project-view-toggle" aria-label="Project view"><button type="button" data-project-view="gallery" aria-pressed="true">Gallery</button><span>/</span><button type="button" data-project-view="index" aria-pressed="false">Index</button></div><header class="project-index-heading"><h1>Selected work</h1><p>Identity, graphic design, digital experiences and physical applications.</p></header><section class="project-index" aria-label="Selected projects" tabindex="0">${gallery}</section><section class="project-text-index" aria-label="Project index">${index}</section></main>${menu()}`
 }
 
 function terminoProject() {
@@ -147,11 +149,10 @@ function terminoProjectV2() {
     ['web-furniture.png', 'TERMINO furniture page'],
     ['web-interview.png', 'TERMINO editorial interview page'],
     ['web-studio.png', 'TERMINO studio page'],
-    ['web-cta.png', 'TERMINO website call-to-action system'],
-    ['web-nav.png', 'TERMINO website navigation system'],
   ]
   const carouselSlides = [...webSlides, ...webSlides]
-  return `<main class="termino-project-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><header class="termino-project-nav"><a class="reference-brand" href="/" data-link>ching.wong</a><a class="termino-project-back" href="/projects" data-link>All projects</a></header><section class="termino-project-intro"><h1>TERMINO.GMBH</h1><div><p>Furniture / Identity / Digital and physical applications.</p></div></section><section class="termino-print termino-print-first"><div class="termino-physical square-pair"><img src="/assets/termino/tape.jpg" alt="TERMINO branded packing tape"><img src="/assets/termino/tshirt.jpg" alt="TERMINO branded T-shirts and hang tags"></div><div class="termino-caption"><p class="project-meta">Branded tape / Garments / Print</p><p>Extending the existing identity into everyday brand touchpoints.</p></div></section><section class="termino-mobile"><img src="/assets/termino/mobile-page.png" alt="TERMINO modular kitchen website displayed in a mobile phone frame"></section><section class="termino-web-carousel" aria-label="TERMINO website screens"><div class="termino-web-track">${carouselSlides.map(([src, alt], index) => `<figure${index >= webSlides.length ? ' aria-hidden="true"' : ''}><img src="/assets/termino/${src}" alt="${index < webSlides.length ? alt : ''}"></figure>`).join('')}</div></section><section class="termino-instagram"><img src="/assets/termino/instagram.png" alt="TERMINO Instagram account and content system"><div class="termino-instagram-copy"><p class="project-meta">Digital communication / Social content / Web</p><p>Working within TERMINO’s existing identity, I developed and adapted visual assets across its communication channels.</p></div></section><section class="termino-motion"><img src="/assets/termino/design-market.gif" alt="Animated TERMINO Design Market graphic"></section><section class="termino-magazine square-pair"><img src="/assets/termino/magazine-01.png" alt="TERMINO Magazine Domestic Attitudes graphic"><img src="/assets/termino/magazine-02.png" alt="TERMINO Magazine Domestic Attitudes editorial graphic"></section><section class="termino-white-posts square-pair"><img src="/assets/termino/white-post-01.jpg" alt="TERMINO white social post for Studio Ludwig"><img src="/assets/termino/white-post-02.jpg" alt="TERMINO white social post about the system behind the space"></section><section class="termino-process"><div class="termino-component-grid"><img src="/assets/termino/process/tape-kraft.png" alt="Kraft packing tape production specification"><img src="/assets/termino/process/tape-transparent.png" alt="Transparent packing tape production specification"><img src="/assets/termino/process/box-components.png" alt="TERMINO box graphics component specification"><div class="termino-component-copy"><p>Packaging components / Artwork preparation / Production specifications.</p></div></div><div class="termino-project-image termino-artboard"><img src="/assets/termino/cover.png" alt="TERMINO logo development artboards"><p>Typographic exploration / Early identity development.</p></div></section></main>${menu()}`
+  const phoneSlides = [1,2,3,4].map(number => `<figure><div class="phone-frame"><img src="/assets/termino/phone-screens/0${number}.png" alt="TERMINO mobile website screen ${number}"></div></figure>`).join('')
+  return `<main class="termino-project-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><header class="termino-project-nav"><a class="reference-brand" href="/" data-link>ching.wong</a><a class="termino-project-back" href="/projects" data-link>All projects</a></header><section class="termino-project-intro"><h1>TERMINO.GMBH</h1><div><p>Furniture / Identity / Digital and physical applications.</p></div></section><section class="termino-print termino-print-first"><div class="termino-physical square-pair"><img src="/assets/termino/tape.jpg" alt="TERMINO branded packing tape"><img src="/assets/termino/tshirt.jpg" alt="TERMINO branded T-shirts and hang tags"></div><div class="termino-caption"><p class="project-meta">Branded tape / Garments / Print</p><p>Extending the existing identity into everyday brand touchpoints.</p></div></section><section class="termino-phone-carousel" aria-label="TERMINO mobile website screens">${phoneSlides}</section><section class="termino-web-carousel" aria-label="TERMINO website screens"><div class="termino-web-track">${carouselSlides.map(([src, alt], index) => `<figure${index >= webSlides.length ? ' aria-hidden="true"' : ''}><img src="/assets/termino/${src}" alt="${index < webSlides.length ? alt : ''}"></figure>`).join('')}</div></section><section class="termino-instagram"><img src="/assets/termino/instagram.png" alt="TERMINO Instagram account and content system"><div class="termino-instagram-copy"><p class="project-meta">Digital communication / Social content / Web</p><p>Working within TERMINO’s existing identity, I developed and adapted visual assets across its communication channels.</p></div></section><section class="termino-motion"><img src="/assets/termino/design-market.gif" alt="Animated TERMINO Design Market graphic"></section><section class="termino-magazine square-pair"><img src="/assets/termino/magazine-01.png" alt="TERMINO Magazine Domestic Attitudes graphic"><img src="/assets/termino/magazine-02.png" alt="TERMINO Magazine Domestic Attitudes editorial graphic"></section><section class="termino-white-posts square-pair"><img src="/assets/termino/white-post-01.jpg" alt="TERMINO white social post for Studio Ludwig"><img src="/assets/termino/white-post-02.jpg" alt="TERMINO white social post about the system behind the space"></section><section class="termino-process"><div class="termino-component-grid"><img src="/assets/termino/process/tape-kraft.png" alt="Kraft packing tape production specification"><img src="/assets/termino/process/tape-transparent.png" alt="Transparent packing tape production specification"><img src="/assets/termino/process/box-components.png" alt="TERMINO box graphics component specification"><div class="termino-component-copy"><p>Packaging components / Artwork preparation / Production specifications.</p></div></div><div class="termino-project-image termino-artboard"><img src="/assets/termino/cover.png" alt="TERMINO logo development artboards"><p>Typographic exploration / Early identity development.</p></div></section></main>${menu()}`
 }
 
 function projectDetail(number) {
@@ -227,13 +228,29 @@ function render() {
   const terminoMobile = document.querySelector('.termino-mobile')
   const terminoPhysical = document.querySelector('.termino-print-first')
   if (terminoMobile && terminoPhysical) terminoPhysical.before(terminoMobile)
-  if (/^\/project-0[1-6]$/.test(path)) appendProjectNavigation(Number(path.slice(-1)))
+  if (/^\/project-0[1-6]$/.test(path)) {
+    const projectNumber = Number(path.slice(-1))
+    const projectNotes = {
+      1: 'I kept returning to the character 秦. I liked that it already carried the history of the museum, so the work became less about inventing a new symbol and more about deciding what could be taken away without losing its weight.',
+      2: 'Solely started with the heel. It felt playful, slightly strange and impossible to ignore. I drew the lettering by hand because anything too polished made the identity feel less alive.',
+      3: 'Music is usually where an image begins for me. I listen for a feeling first, then try to give it a shape without explaining it too much. These two records led me somewhere completely different, which is exactly what I liked about making them.',
+      4: 'I grew up around Chinese herbal remedies, so Root Theory came from something familiar rather than something researched from a distance. I wanted it to feel contemporary while keeping the irregular, tactile quality that made the references meaningful to me.',
+      5: 'For Koya Nomono, I wanted the packaging to sit quietly beside the objects. The materials already had warmth and character, so the design only needed enough structure to hold the collection together.',
+      6: 'At TERMINO, most of the work was about noticing where the identity needed to stretch: from a phone screen to packing tape, a shirt or a post. I liked working through those small decisions because that is where a system starts to feel real.',
+    }
+    document.querySelectorAll('.music-project-intro, .root-project-intro, .packaging-project-intro, .termino-project-intro').forEach(section => section.remove())
+    const projectPage = document.querySelector('.project-one-page, .project-two-page, .music-project-page, .root-project-page, .packaging-project-page, .termino-project-page')
+    projectPage?.querySelectorAll(':scope > section').forEach(section => section.classList.add('project-scroll-section'))
+    projectPage?.insertAdjacentHTML('beforeend', `<section class="project-placeholder"><p>${projectNotes[projectNumber]}</p></section>`)
+    appendProjectNavigation(projectNumber)
+  }
   document.getElementById('app').insertAdjacentHTML('beforeend', '<button class="back-to-top" type="button">Back to top ↑</button><span class="loading-indicator" role="status" aria-live="polite">Loading</span>')
   applyBasePath()
   document.title = path === '/' ? 'ching.wong' : `${path.slice(1).replaceAll('-', ' ')} — ching.wong`
   bind()
   applyLanguage()
   initStory()
+  initProjectReveal()
   initProjectCarousel()
   initNameScramble()
   initLoadingIndicator()
@@ -323,6 +340,7 @@ function initProjectCarousel() {
   clearInterval(carouselTimer)
   const carousel = document.querySelector('.project-index')
   if (!carousel || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (getComputedStyle(carousel).display === 'grid') return
   const originals = [...carousel.children]
   originals.forEach(item => {
     const clone = item.cloneNode(true)
@@ -348,6 +366,24 @@ function initProjectCarousel() {
   }, 24)
 }
 
+function initProjectReveal() {
+  projectRevealObserver?.disconnect()
+  const sections = [...document.querySelectorAll('.project-scroll-section')]
+  if (!sections.length) return
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sections.forEach(section => section.classList.add('is-visible'))
+    return
+  }
+  projectRevealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return
+      entry.target.classList.add('is-visible')
+      projectRevealObserver.unobserve(entry.target)
+    })
+  }, { threshold: .12, rootMargin: '0px 0px -8% 0px' })
+  sections.forEach(section => projectRevealObserver.observe(section))
+}
+
 function initNameScramble() {
   clearInterval(nameScrambleTimer)
   cancelAnimationFrame(nameScrambleFrame)
@@ -356,6 +392,7 @@ function initNameScramble() {
   const target = element.dataset.scramble
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     element.textContent = target
+    document.body.classList.add('home-carousel-active')
     return
   }
   const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&?'
@@ -371,12 +408,14 @@ function initNameScramble() {
         return characters[Math.floor(Math.random() * characters.length)]
       }).join('')
       if (progress < 1) nameScrambleFrame = requestAnimationFrame(tick)
-      else element.textContent = target
+      else {
+        element.textContent = target
+        document.body.classList.add('home-carousel-active')
+      }
     }
     nameScrambleFrame = requestAnimationFrame(tick)
   }
   scramble()
-  nameScrambleTimer = setInterval(scramble, 3600)
 }
 
 function bind() {
