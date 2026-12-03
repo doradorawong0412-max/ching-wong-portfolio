@@ -103,32 +103,19 @@ function endPanel() {
 function home() {
   return `<main class="page home reveal">
     <section class="home-hero">
-      <div class="home-hero-carousel" aria-hidden="true"><img src="/assets/photography/photo-28.jpg" alt=""><img src="/assets/photography/photo-30.jpg" alt=""><img src="/assets/photography/photo-27.jpg" alt=""><img src="/assets/photography/photo-29.jpg" alt=""><img src="/assets/photography/photo-13.jpg" alt=""><img src="/assets/photography/photo-01.jpg" alt=""><img src="/assets/photography/photo-18.jpg" alt=""><img src="/assets/photography/photo-07.jpg" alt=""></div>
-      <h1 class="display home-title" data-scramble="ching.wong">ching.wong</h1>
-      <nav class="home-nav" aria-label="Main navigation"><a href="/projects" data-link><span>Projects</span></a><a href="/photography" data-link><span>Photography</span></a><a href="/about" data-link><span>About</span></a><a href="/contact" data-link><span>Contact</span></a></nav>
-      <div class="hero-scroll-cue" aria-hidden="true"><i></i><span>or scroll to see creative process</span></div>
-    </section>
-    <section class="scrapbook" aria-labelledby="scrapbook-title">
-      <header class="scrapbook-header"><h2 id="scrapbook-title">occasional outputs for fun</h2></header>
-      <div class="scrapbook-canvas">
-        <figure class="scrap scrap-01"><a href="/assets/fragments/bukowski.jpg" target="_blank" rel="noopener"><img src="/assets/fragments/bukowski.jpg" alt="Experimental typographic composition inspired by Bukowski"></a></figure>
-        <figure class="scrap scrap-02"><a href="/assets/fragments/yellow-city.png" target="_blank" rel="noopener"><img src="/assets/fragments/yellow-city.png" alt="Yellow and black city print study"></a></figure>
-        <figure class="scrap scrap-03"><a href="/assets/fragments/yellow-car.png" target="_blank" rel="noopener"><img src="/assets/fragments/yellow-car.png" alt="Yellow and black car print study"></a></figure>
-        <figure class="scrap scrap-04"><a href="/assets/fragments/fool-02.png" target="_blank" rel="noopener"><img src="/assets/fragments/fool-02.png" alt="Experimental red and black typographic composition"></a></figure>
-        <figure class="scrap scrap-05"><a href="/assets/fragments/fool-03.png" target="_blank" rel="noopener"><img src="/assets/fragments/fool-03.png" alt="Red and black graphic poster composition"></a></figure>
-        <figure class="scrap scrap-06"><a href="/assets/fragments/your-arms.png" target="_blank" rel="noopener"><img src="/assets/fragments/your-arms.png" alt="Cocoon typographic and illustrated composition"></a></figure>
-        <figure class="scrap scrap-07"><a href="/assets/fragments/glitch-figures.jpg" target="_blank" rel="noopener"><img src="/assets/fragments/glitch-figures.jpg" alt="Layered Chinese typographic experiment with repeated figures"></a></figure>
-        <figure class="scrap scrap-08 scrap-love"><a href="/assets/fragments/love.png" target="_blank" rel="noopener"><img src="/assets/fragments/love.png" alt="Monochrome halftone love composition"></a></figure>
+      <div class="home-identity">
+        <h1 class="display home-title" data-scramble="ching.wong">ching.wong</h1>
+        <span class="home-chinese-name" lang="zh-Hant">婧</span>
       </div>
+      <nav class="home-nav" aria-label="Main navigation"><a href="/projects" data-link><span>Projects</span></a><a href="/photography" data-link><span>Photography</span></a><a href="/about" data-link><span>About</span></a><a href="/contact" data-link><span>Contact</span></a></nav>
     </section>
-    ${endPanel()}
   </main>`
 }
 
 function projects() {
   const gallery = projectData.map((p, index) => `<article class="project-index-row project-index-row-${index + 1} ${p.coverClass || ''}"><a href="${p.route}" data-link data-project-link aria-label="Open ${p.title}"><img src="${p.cover}" alt="${p.title} project preview"><span class="project-index-meta"><strong>${p.title}</strong><small>${p.type}</small></span></a></article>`).join('')
   const index = projectData.map(p => `<a class="project-text-row" href="${p.route}" data-link data-project-link><span>${p.title}</span><small>${p.type}</small><img src="${p.cover}" alt="" aria-hidden="true"></a>`).join('')
-  return `<main class="project-index-page reveal" data-project-view="gallery"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><a class="gallery-brand" href="/" data-link>ching.wong</a><div class="view-toggle project-view-toggle" aria-label="Project view"><button type="button" data-project-view="gallery" aria-pressed="true">Gallery</button><span>/</span><button type="button" data-project-view="index" aria-pressed="false">Index</button></div><header class="project-index-heading"><h1>Selected work</h1><p>Identity, graphic design, digital experiences and physical applications.</p></header><section class="project-index" aria-label="Selected projects" tabindex="0">${gallery}</section><section class="project-text-index" aria-label="Project index">${index}</section></main>${menu()}`
+  return `<main class="project-index-page reveal" data-project-view="gallery"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><a class="gallery-brand" href="/" data-link>ching.wong</a><div class="view-toggle project-view-toggle" aria-label="Project view"><button type="button" data-project-view="gallery" aria-pressed="true">Gallery</button><span>/</span><button type="button" data-project-view="index" aria-pressed="false">Index</button></div><section class="project-index" aria-label="Selected projects" tabindex="0">${gallery}</section><section class="project-text-index" aria-label="Project index">${index}</section></main>${menu()}`
 }
 
 function terminoProject() {
@@ -419,6 +406,18 @@ function initNameScramble() {
 }
 
 function bind() {
+  const homeHero = document.querySelector('.home-hero')
+  if (homeHero) {
+    const moveLight = event => {
+      const bounds = homeHero.getBoundingClientRect()
+      homeHero.style.setProperty('--light-x', `${event.clientX - bounds.left}px`)
+      homeHero.style.setProperty('--light-y', `${event.clientY - bounds.top}px`)
+      homeHero.classList.add('light-active')
+    }
+    homeHero.addEventListener('pointermove', moveLight)
+    homeHero.addEventListener('pointerdown', moveLight)
+    homeHero.addEventListener('pointerleave', () => homeHero.classList.remove('light-active'))
+  }
   document.querySelectorAll('[data-link]').forEach(link => link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     if (link.matches('[data-project-link]')) {

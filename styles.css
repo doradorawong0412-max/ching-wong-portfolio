@@ -710,14 +710,19 @@ a:not(:has(img)):hover, a:not(:has(img)):focus-visible,
 .home-hero {
   isolation: isolate;
   min-height: 100svh;
-  place-content: end start;
-  justify-items: start;
-  padding: clamp(5rem, 9vw, 8rem) var(--site-margin) var(--site-margin);
+  place-content: center;
+  justify-items: center;
+  padding: clamp(5rem, 9vw, 8rem) var(--site-margin);
   overflow: hidden;
+  background: #090909;
   color: #f3f3f0;
-  text-align: left;
+  text-align: center;
+  --light-x: 50%;
+  --light-y: 50%;
 }
-.home-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.03) 35%, rgba(0,0,0,.66) 100%); }
+.home-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle 17rem at var(--light-x) var(--light-y), rgba(88, 48, 102, .66), rgba(36, 16, 44, .28) 42%, transparent 72%); opacity: .24; transition: opacity .35s ease; pointer-events: none; }
+.home-hero.light-active::before { opacity: .92; }
+.home-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,.3) 100%); pointer-events: none; }
 .home-hero-carousel { position: absolute; inset: 0; z-index: -2; overflow: hidden; opacity: 0; background: #090909; transition: opacity .8s ease; }
 .home-carousel-active .home-hero-carousel { opacity: 1; }
 .home-hero-carousel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; filter: grayscale(1) contrast(1.03); animation: homeCarousel 14.4s ease-in-out infinite paused; will-change: opacity; }
@@ -730,7 +735,9 @@ a:not(:has(img)):hover, a:not(:has(img)):focus-visible,
 .home-hero-carousel img:nth-child(7) { animation-delay: 10.8s; }
 .home-hero-carousel img:nth-child(8) { animation-delay: 12.6s; }
 @keyframes homeCarousel { 0% { opacity: 0; } 2.5%, 10% { opacity: 1; } 12.5%, 100% { opacity: 0; } }
-.home-title { width: 100%; max-width: none; font: 400 clamp(3.1rem, 8vw, 7rem)/.86 var(--heading); letter-spacing: -.055em; text-transform: lowercase; }
+.home-identity { position: relative; z-index: 1; display: grid; justify-items: center; gap: 1rem; }
+.home-title { width: 100%; max-width: none; margin: 0; font: 400 clamp(3.1rem, 8vw, 7rem)/.86 var(--heading); letter-spacing: -.055em; text-transform: lowercase; }
+.home-chinese-name { font: 300 clamp(2rem, 3.2vw, 3.25rem)/1 "Helvetica Neue", Helvetica, Arial, sans-serif; }
 .home-nav { position: absolute; top: var(--site-margin); right: var(--site-margin); margin: 0; gap: 1.4rem; font-size: .9rem; }
 .home-nav a:not(:last-child)::after { content: none; }
 .home-nav a:hover, .home-nav a:focus-visible { color: inherit !important; }
@@ -763,7 +770,7 @@ body.menu-open .menu-button::after { content: "="; }
   align-items: start;
   gap: clamp(.5rem, 1vw, 1rem);
   overflow: visible;
-  padding: 0 var(--site-margin) 5rem;
+  padding: 5.5rem var(--site-margin) 5rem;
 }
 .project-index-row { grid-column: span 6; width: auto; }
 .project-index-row:nth-child(3n + 1) { grid-column: span 7; }
@@ -873,15 +880,16 @@ body[data-page="projects"] .project-index-row.transparent-cover img { background
 .termino-project-page > .menu-button { top: 2.85rem; }
 
 @media (max-width: 700px) {
-  .home-hero { padding-bottom: 5rem; }
+  .home-hero { padding: 5rem 1rem; }
   .home-kicker { max-width: 13rem; }
   .home-nav { top: auto; right: auto; bottom: 1.1rem; left: 1.1rem; gap: .75rem; font-size: .75rem; }
-  .home-title { align-self: end; font-size: clamp(3.6rem, 20vw, 6rem); line-height: .82; }
+  .home-title { font-size: clamp(3.4rem, 18vw, 5rem); line-height: .82; }
+  .home-chinese-name { font-size: 2rem; }
   .hero-scroll-cue { display: none; }
   .project-index-heading { grid-template-columns: 1fr; padding: 8rem 1rem 2.5rem; }
   .project-index-heading h1, .project-index-heading p { grid-column: 1; }
   .project-index-heading h1 { font-size: clamp(2.8rem, 14vw, 4.75rem); }
-  .project-index { grid-template-columns: 1fr; gap: .65rem; padding: 0 1rem 4rem; }
+  .project-index { grid-template-columns: 1fr; gap: .65rem; padding: 5rem 1rem 4rem; }
   .project-index-row, .project-index-row:nth-child(n) { grid-column: 1; }
   .project-index-row img { min-height: 62svh; }
   .project-index-row.logo-cover img, .project-index-row.transparent-cover img { padding: 3rem 1.5rem; }
