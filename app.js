@@ -125,9 +125,8 @@ function home() {
 }
 
 function projects() {
-  const gallery = projectData.map((p, index) => `<article class="project-index-row project-index-row-${index + 1} ${p.coverClass || ''}"><a href="${p.route}" data-link data-project-link aria-label="Open ${p.title}"><img src="${p.cover}" alt="${p.title} project preview"><span class="project-index-meta"><strong>${p.title}</strong><small>${p.type}</small></span></a></article>`).join('')
-  const index = projectData.map(p => `<a class="project-text-row" href="${p.route}" data-link data-project-link><span>${p.title}</span><small>${p.type}</small><img src="${p.cover}" alt="" aria-hidden="true"></a>`).join('')
-  return `<main class="project-index-page reveal" data-project-view="gallery"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><a class="gallery-brand" href="/" data-link>ching.wong</a><div class="view-toggle project-view-toggle" aria-label="Project view"><button type="button" data-project-view="gallery" aria-pressed="true">Gallery</button><span>/</span><button type="button" data-project-view="index" aria-pressed="false">Index</button></div><section class="project-index" aria-label="Selected projects" tabindex="0">${gallery}</section><section class="project-text-index" aria-label="Project index">${index}</section></main>${menu()}`
+  const index = projectData.map(p => `<a class="project-text-row" href="${p.route}" data-link data-project-link><span>${p.title}</span><small>${p.type}</small></a>`).join('')
+  return `<main class="project-index-page project-editorial-index reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><a class="gallery-brand" href="/" data-link>ching.wong</a><section class="project-text-index about-style-project-list" aria-label="Selected projects"><h1>Projects</h1><div class="project-index-label"><span>Selected projects</span><span>2022—2026</span></div>${index}</section></main>${menu()}`
 }
 
 function terminoProject() {
@@ -149,17 +148,18 @@ function terminoProjectV2() {
     ['web-interview.png', 'TERMINO editorial interview page'],
     ['web-studio.png', 'TERMINO studio page'],
   ]
-  const carouselSlides = [...webSlides, ...webSlides]
-  const phoneSlides = [1,2,3,4].map(number => `<figure><div class="phone-frame"><img src="/assets/termino/phone-screens/0${number}.jpg" alt="TERMINO mobile website screen ${number}"></div></figure>`).join('')
-  return `<main class="termino-project-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><header class="termino-project-nav"><a class="reference-brand" href="/" data-link>ching.wong</a><a class="termino-project-back" href="/projects" data-link>All projects</a></header><section class="termino-project-intro"><h1>TERMINO.GMBH</h1><div><p>Furniture / Identity / Digital and physical applications.</p></div></section><section class="termino-print termino-print-first"><div class="termino-physical square-pair"><img src="/assets/termino/tape.jpg" alt="TERMINO branded packing tape"><img src="/assets/termino/tshirt.jpg" alt="TERMINO branded T-shirts and hang tags"></div><div class="termino-caption"><p class="project-meta">Branded tape / Garments / Print</p><p>Extending the existing identity into everyday brand touchpoints.</p></div></section><section class="termino-phone-carousel" aria-label="TERMINO mobile website screens">${phoneSlides}</section><section class="termino-web-carousel" aria-label="TERMINO website screens"><div class="termino-web-track">${carouselSlides.map(([src, alt], index) => `<figure${index >= webSlides.length ? ' aria-hidden="true"' : ''}><img src="/assets/termino/${src}" alt="${index < webSlides.length ? alt : ''}"></figure>`).join('')}</div></section><section class="termino-instagram"><img src="/assets/termino/instagram.png" alt="TERMINO Instagram account and content system"><div class="termino-instagram-copy"><p class="project-meta">Digital communication / Social content / Web</p><p>Working within TERMINO’s existing identity, I developed and adapted visual assets across its communication channels.</p></div></section><section class="termino-motion"><img src="/assets/termino/design-market.gif" alt="Animated TERMINO Design Market graphic"></section><section class="termino-magazine square-pair"><img src="/assets/termino/magazine-01.png" alt="TERMINO Magazine Domestic Attitudes graphic"><img src="/assets/termino/magazine-02.png" alt="TERMINO Magazine Domestic Attitudes editorial graphic"></section><section class="termino-white-posts square-pair"><img src="/assets/termino/white-post-01.jpg" alt="TERMINO white social post for Studio Ludwig"><img src="/assets/termino/white-post-02.jpg" alt="TERMINO white social post about the system behind the space"></section><section class="termino-process"><div class="termino-component-grid"><img src="/assets/termino/process/tape-kraft.png" alt="Kraft packing tape production specification"><img src="/assets/termino/process/tape-transparent.png" alt="Transparent packing tape production specification"><img src="/assets/termino/process/box-components.png" alt="TERMINO box graphics component specification"><div class="termino-component-copy"><p>Packaging components / Artwork preparation / Production specifications.</p></div></div><div class="termino-project-image termino-artboard"><img src="/assets/termino/cover.png" alt="TERMINO logo development artboards"><p>Typographic exploration / Early identity development.</p></div></section></main>${menu()}`
+  const wallpapers = ['atrium.jpg','table.png','kitchen.jpg','tk.jpg','atrium.jpg','kitchen.jpg']
+  const phoneSlides = [1,2,3,4].map((number, index) => `<figure class="scroll-sequence-item phone-sequence-item" data-wallpaper="/assets/termino/wallpapers/${wallpapers[index]}"><div class="phone-frame"><img src="/assets/termino/phone-screens/0${number}.jpg" alt="TERMINO mobile website screen ${number}"></div></figure>`).join('')
+  const desktopSlides = webSlides.map(([src, alt], index) => `<figure class="scroll-sequence-item desktop-sequence-item" data-wallpaper="/assets/termino/wallpapers/${wallpapers[index + 2]}"><img src="/assets/termino/${src}" alt="${alt}"></figure>`).join('')
+  return `<main class="termino-project-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><header class="termino-project-nav"><a class="reference-brand" href="/" data-link>ching.wong</a><a class="termino-project-back" href="/projects" data-link>All projects</a></header><section class="termino-project-intro"><h1>TERMINO.GMBH</h1><div><p>Furniture / Identity / Digital and physical applications.</p></div></section><section class="termino-print termino-print-first"><div class="termino-physical square-pair"><img src="/assets/termino/tape.jpg" alt="TERMINO branded packing tape"><img src="/assets/termino/tshirt.jpg" alt="TERMINO branded T-shirts and hang tags"></div><div class="termino-caption"><p class="project-meta">Branded tape / Garments / Print</p><p>Extending the existing identity into everyday brand touchpoints.</p></div></section><section class="scroll-sequence telefono-sequence" data-scroll-sequence style="--sequence-count:4" aria-label="TERMINO mobile website screens"><div class="scroll-sequence-sticky"><div class="scroll-sequence-wallpaper" aria-hidden="true"></div><div class="scroll-sequence-track">${phoneSlides}</div><span class="scroll-sequence-counter">01 / 04</span></div></section><section class="scroll-sequence termino-desktop-sequence" data-scroll-sequence style="--sequence-count:4" aria-label="TERMINO desktop website screens"><div class="scroll-sequence-sticky"><div class="scroll-sequence-wallpaper" aria-hidden="true"></div><div class="scroll-sequence-track">${desktopSlides}</div><span class="scroll-sequence-counter">01 / 04</span></div></section><section class="termino-instagram"><img src="/assets/termino/instagram.png" alt="TERMINO Instagram account and content system"><div class="termino-instagram-copy"><p class="project-meta">Digital communication / Social content / Web</p><p>Working within TERMINO’s existing identity, I developed and adapted visual assets across its communication channels.</p></div></section><section class="termino-motion"><img src="/assets/termino/design-market.gif" alt="Animated TERMINO Design Market graphic"></section><section class="termino-magazine square-pair"><img src="/assets/termino/magazine-01.png" alt="TERMINO Magazine Domestic Attitudes graphic"><img src="/assets/termino/magazine-02.png" alt="TERMINO Magazine Domestic Attitudes editorial graphic"></section><section class="termino-white-posts square-pair"><img src="/assets/termino/white-post-01.jpg" alt="TERMINO white social post for Studio Ludwig"><img src="/assets/termino/white-post-02.jpg" alt="TERMINO white social post about the system behind the space"></section><details class="project-wip"><summary>Work in progress <span>+</span></summary><section class="termino-process"><div class="termino-component-grid"><img src="/assets/termino/process/tape-kraft.png" alt="Kraft packing tape production specification"><img src="/assets/termino/process/tape-transparent.png" alt="Transparent packing tape production specification"><img src="/assets/termino/process/box-components.png" alt="TERMINO box graphics component specification"><div class="termino-component-copy"><p>Packaging components / Artwork preparation / Production specifications.</p></div></div><div class="termino-project-image termino-artboard"><img src="/assets/termino/cover.png" alt="TERMINO logo development artboards"><p>Typographic exploration / Early identity development.</p></div></section></details></main>${menu()}`
 }
 
 function projectDetail(number) {
   if (number === 1) {
-    return `<main class="project-one-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><header class="project-one-nav"><a class="reference-brand" href="/" data-link>ching.wong</a><a class="project-one-back" href="/projects" data-link>All projects</a></header><section class="project-one-horizontal"><img src="/assets/project-one/logo-horizontal.png" alt="Horizontal Terracotta Army Museum logo system"></section><section class="project-one-split"><img src="/assets/project-one/logo-vertical.png" alt="Vertical Terracotta Army Museum logo system"><div class="project-one-copy"><p class="project-meta">Visual identity / Exhibition graphics</p><p>A contemporary visual system for the Terracotta Army Museum.</p></div></section><section class="project-one-concept"><div class="project-one-concept-images"><img src="/assets/project-one/hieroglyphics.png" alt="Historical development of the Qin character"><img src="/assets/project-one/qin-black.png" alt="Large Qin character mark in white on black"></div><div class="project-one-concept-copy"><p>From ancient script to contemporary form. The identity reinterprets the historical Qin character (秦) through geometric reduction, retaining its vertical structure and cultural reference.</p></div></section><section class="project-one-ticket"><img src="/assets/project-one/ticket-composition.png" alt="Terracotta Army Museum ticket and exhibition composition"></section></main>${menu()}`
+    return `<main class="project-one-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><header class="project-one-nav"><a class="reference-brand" href="/" data-link>ching.wong</a><a class="project-one-back" href="/projects" data-link>All projects</a></header><section class="scroll-sequence terracotta-logo-sequence" data-scroll-sequence style="--sequence-count:2" aria-label="Terracotta Army Museum logo systems"><div class="scroll-sequence-sticky"><div class="scroll-sequence-track"><figure class="scroll-sequence-item"><img src="/assets/project-one/logo-horizontal.png" alt="Horizontal Terracotta Army Museum logo system"></figure><figure class="scroll-sequence-item"><img src="/assets/project-one/logo-vertical.png" alt="Vertical Terracotta Army Museum logo system"></figure></div><span class="scroll-sequence-counter">01 / 02</span></div></section><section class="project-one-concept"><div class="project-one-concept-images"><img src="/assets/project-one/hieroglyphics.png" alt="Historical development of the Qin character"><img src="/assets/project-one/qin-black.png" alt="Large Qin character mark in white on black"></div><div class="project-one-concept-copy"><p>From ancient script to contemporary form. The identity reinterprets the historical Qin character (秦) through geometric reduction, retaining its vertical structure and cultural reference.</p></div></section></main>${menu()}`
   }
   if (number === 2) {
-    return `<main class="project-two-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><header class="project-two-nav"><a class="reference-brand" href="/" data-link>ching.wong</a><a class="project-two-back" href="/projects" data-link>All projects</a></header><section class="project-two-logo"><img src="/assets/project-two/logo-transparent.png" alt="Solely hand-drawn logo"></section><section class="project-two-mockup"><img src="/assets/project-two/mockup.png" alt="Solely campaign posters in an urban mockup"></section><section class="project-two-opening"><img src="/assets/project-two/opening-party.png" alt="Solely opening party poster"><div class="project-two-copy"><p class="project-meta">Rubber heels / Hand-drawn typography</p><p>The handwritten letterforms bring a playful kick to the identity, giving Solely a distinctive voice that feels as expressive and unconventional as the footwear itself.</p></div></section><section class="project-two-boxes"><img src="/assets/project-two/boxes-transparent.png" alt="Two Solely shoe packaging designs"></section><section class="project-two-interiors"><div class="project-two-interior-images"><img src="/assets/project-two/interior-01.png" alt="Solely retail interior with colourful sculptural shoes"><img src="/assets/project-two/interior-02.png" alt="Solely retail interior with candy-coloured displays"></div><div class="project-two-interior-copy"><p class="project-meta">Retail / Display</p><p>Different shoe silhouettes, one signature heel.</p></div></section><section class="project-two-web"><img src="/assets/project-two/web-transparent.png" alt="Solely website shown on laptop and mobile"></section></main>${menu()}`
+    return `<main class="project-two-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><header class="project-two-nav"><a class="reference-brand" href="/" data-link>ching.wong</a><a class="project-two-back" href="/projects" data-link>All projects</a></header><section class="project-two-logo"><img src="/assets/project-two/logo-transparent.png" alt="Solely hand-drawn logo"></section><section class="scroll-sequence solely-poster-sequence" data-scroll-sequence style="--sequence-count:3" aria-label="Solely campaign artwork"><div class="scroll-sequence-sticky"><div class="scroll-sequence-wallpaper solely-mockup-wallpaper" aria-hidden="true"></div><div class="scroll-sequence-track"><figure class="scroll-sequence-item"><img src="/assets/project-two/logo-source.png" alt="Solely original hand-drawn campaign artwork"></figure><figure class="scroll-sequence-item"><img src="/assets/project-two/opening-party.png" alt="Solely campaign poster detail"></figure><figure class="scroll-sequence-item"><img src="/assets/project-two/boxes-source.png" alt="Solely packaging artwork"></figure></div><span class="scroll-sequence-counter">01 / 03</span></div></section><section class="project-two-opening"><img src="/assets/project-two/opening-party.png" alt="Solely opening party poster"><div class="project-two-copy"><p class="project-meta">Opening party</p><p>The handwritten letterforms bring a playful kick to the identity, giving Solely a distinctive voice that feels as expressive and unconventional as the footwear itself.</p></div></section><section class="project-two-boxes scroll-rotate-object" data-scroll-rotate><img src="/assets/project-two/boxes-transparent.png" alt="Two Solely shoe packaging designs"></section><section class="project-two-interiors"><div class="project-two-interior-images"><img src="/assets/project-two/interior-01.png" alt="Solely retail interior with colourful sculptural shoes"><img src="/assets/project-two/interior-02.png" alt="Solely retail interior with candy-coloured displays"></div><div class="project-two-interior-copy"><p class="project-meta">Retail / Display</p><p>Different shoe silhouettes, one signature heel.</p></div></section><section class="scroll-sequence solely-web-sequence" data-scroll-sequence style="--sequence-count:2" aria-label="Solely website"><div class="scroll-sequence-sticky"><div class="scroll-sequence-wallpaper solely-girls-wallpaper" aria-hidden="true"></div><div class="scroll-sequence-track"><figure class="scroll-sequence-item"><img src="/assets/project-two/web-transparent.png" alt="Solely website shown on laptop and mobile"></figure><figure class="scroll-sequence-item"><img src="/assets/project-two/web-source.png" alt="Solely website source artwork"></figure></div><span class="scroll-sequence-counter">01 / 02</span></div></section></main>${menu()}`
   }
   if (number === 3) {
     return `<main class="music-project-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><header class="music-project-nav"><a class="reference-brand" href="/" data-link>ching.wong</a><a class="music-project-back" href="/projects" data-link>All projects</a></header><section class="music-project-intro"><h1>Music Graphics</h1><div><p class="project-meta">Album artwork / Graphic design</p><p>Two distinct visual interpretations, developed across physical and printed formats.</p></div></section><section class="album-project album-project-chinese"><img src="/assets/music-graphics/chinese-cd-transparent.png" alt="Chinese black and white CD graphic design"><div class="album-copy"><h2>你啊你啊</h2><p class="project-meta">Monochrome photography / Light and shadow</p><p>An intimate visual interpretation of 你啊你啊.</p></div></section><section class="album-project album-project-notquite"><img src="/assets/music-graphics/notquitehalf-cd-transparent.png" alt="Notquitehalf CD graphic design"><div class="album-copy"><h2>Notquitehalf</h2><p class="project-meta">High-contrast colour / Distorted imagery</p><p>A more abrasive visual language built around purple and orange.</p><div class="web-player" aria-label="Song preview player"><button class="audio-play" type="button" aria-label="Play song preview">Play</button><div class="audio-info"><span>Track preview</span><small>Audio placeholder</small></div><div class="audio-track"><i></i></div><time>00:00</time></div></div></section></main>${menu()}`
@@ -239,6 +239,26 @@ function render() {
     }
     document.querySelectorAll('.music-project-intro, .root-project-intro, .packaging-project-intro, .termino-project-intro').forEach(section => section.remove())
     const projectPage = document.querySelector('.project-one-page, .project-two-page, .music-project-page, .root-project-page, .packaging-project-page, .termino-project-page')
+    if (projectNumber === 2) {
+      const solelySequence = projectPage?.querySelector('.solely-poster-sequence')
+      const solelyTrack = solelySequence?.querySelector('.scroll-sequence-track')
+      const shuffledCampaign = [3, 0, 5, 1, 4, 2]
+      if (solelyTrack) solelyTrack.innerHTML = shuffledCampaign.map((asset, index) => `<figure class="scroll-sequence-item solely-campaign-item"><img src="/assets/project-two/campaign/solely-0${asset + 1}.png" alt="Solely campaign image ${index + 1}"></figure>`).join('')
+      solelySequence?.style.setProperty('--sequence-count', '6')
+      projectPage?.querySelector('.project-two-opening')?.remove()
+      const solelyWebTrack = projectPage?.querySelector('.solely-web-sequence .scroll-sequence-track')
+      if (solelyWebTrack) solelyWebTrack.innerHTML = `<figure class="scroll-sequence-item"><div class="solely-web-crop solely-web-laptop"><img src="/assets/project-two/web-transparent.png" alt="Solely desktop website"></div></figure><figure class="scroll-sequence-item"><div class="solely-web-crop solely-web-phone"><img src="/assets/project-two/web-transparent.png" alt="Solely mobile website"></div></figure>`
+      projectPage?.querySelector('.solely-web-sequence')?.style.setProperty('--sequence-count', '2')
+      const boxSection = projectPage?.querySelector('.project-two-boxes')
+      if (boxSection) boxSection.innerHTML = `<img class="solely-boxes-original" src="/assets/project-two/boxes-transparent.png" alt="Two Solely shoe boxes side by side">`
+    }
+    if (projectNumber === 4) {
+      const posterRow = projectPage?.querySelector('.root-poster-row')
+      const soapImage = projectPage?.querySelector('.root-product-image')
+      soapImage?.insertAdjacentHTML('beforebegin', `<section class="scroll-sequence root-poster-sequence" data-scroll-sequence style="--sequence-count:4" aria-label="Root Theory soap and campaign posters"><div class="scroll-sequence-sticky"><div class="scroll-sequence-track"><figure class="scroll-sequence-item root-soap-start"><img src="/assets/root-theory/brand-overview.png" alt="Root Theory botanical soap blocks"></figure>${[0, 1, 2].map((poster, index) => `<figure class="scroll-sequence-item"><div class="root-poster-crop" style="--root-poster:${poster}"><img src="/assets/root-theory/poster-row-new-source.png" alt="Root Theory botanical campaign poster ${index + 1}"></div></figure>`).join('')}</div><span class="scroll-sequence-counter">01 / 04</span></div></section>`)
+      soapImage?.remove()
+      posterRow?.remove()
+    }
     projectPage?.querySelectorAll(':scope > section').forEach(section => section.classList.add('project-scroll-section'))
     projectPage?.insertAdjacentHTML('beforeend', `<section class="project-placeholder"><p>${projectNotes[projectNumber]}</p></section>`)
     appendProjectNavigation(projectNumber)
@@ -250,6 +270,7 @@ function render() {
   applyLanguage()
   initStory()
   initProjectReveal()
+  initScrollSequences()
   initProjectCarousel()
   initNameScramble()
   initLoadingIndicator()
@@ -261,12 +282,62 @@ function render() {
   } else window.scrollTo(0, 0)
 }
 
+function initScrollSequences() {
+  const sequences = [...document.querySelectorAll('[data-scroll-sequence]')]
+  const rotatingObjects = [...document.querySelectorAll('[data-scroll-rotate]')]
+  if (!sequences.length && !rotatingObjects.length) return
+  sequences.forEach(sequence => {
+    const sticky = sequence.querySelector('.scroll-sequence-sticky')
+    if (!sticky || sticky.querySelector('.scroll-sequence-rail')) return
+    sticky.insertAdjacentHTML('beforeend', '<div class="scroll-sequence-rail" aria-hidden="true"><i></i></div>')
+  })
+  let queued = false
+  const clamp = value => Math.max(0, Math.min(1, value))
+  const update = () => {
+    queued = false
+    sequences.forEach(sequence => {
+      const rect = sequence.getBoundingClientRect()
+      const items = [...sequence.querySelectorAll('.scroll-sequence-item')]
+      const travel = Math.max(1, sequence.offsetHeight - innerHeight)
+      const progress = clamp(-rect.top / travel)
+      const position = progress * Math.max(0, items.length - 1)
+      const active = Math.min(items.length - 1, Math.max(0, Math.round(position)))
+      sequence.style.setProperty('--sequence-progress', progress)
+      sequence.style.setProperty('--sequence-position', position)
+      const step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 0
+      sequence.style.setProperty('--sequence-x', `${-position * step}px`)
+      items.forEach((item, index) => {
+        const distance = Math.abs(index - position)
+        const focus = Math.max(0, 1 - distance)
+        item.style.setProperty('--item-focus', focus)
+        item.style.setProperty('--item-distance', index - position)
+        item.classList.toggle('is-active', index === active)
+      })
+      const counter = sequence.querySelector('.scroll-sequence-counter')
+      if (counter) counter.textContent = `${String(active + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`
+    })
+    rotatingObjects.forEach(section => {
+      const rect = section.getBoundingClientRect()
+      const progress = clamp((innerHeight - rect.top) / (innerHeight + rect.height))
+      section.style.setProperty('--rotate-progress', progress)
+    })
+  }
+  const requestUpdate = () => {
+    if (queued) return
+    queued = true
+    requestAnimationFrame(update)
+  }
+  addEventListener('scroll', requestUpdate, { passive: true })
+  addEventListener('resize', requestUpdate)
+  update()
+}
+
 function appendProjectNavigation(currentNumber) {
   const currentIndex = projectData.findIndex(project => project.route === `/project-0${currentNumber}`)
   if (currentIndex < 0) return
   const previous = projectData[(currentIndex - 1 + projectData.length) % projectData.length]
   const next = projectData[(currentIndex + 1) % projectData.length]
-  document.querySelector('main')?.insertAdjacentHTML('beforeend', `<nav class="project-pagination" aria-label="Adjacent projects"><a href="${previous.route}" data-link data-project-link><span>Previous</span><strong>${previous.title}</strong><small>${previous.type}</small><img src="${previous.cover}" alt="" aria-hidden="true"></a><a href="${next.route}" data-link data-project-link><span>Next</span><strong>${next.title}</strong><small>${next.type}</small><img src="${next.cover}" alt="" aria-hidden="true"></a></nav>`)
+  document.querySelector('main')?.insertAdjacentHTML('beforeend', `<nav class="project-pagination" aria-label="Adjacent projects"><a href="${previous.route}" data-link data-project-link><span>Previous</span><strong>${previous.title}</strong></a><a href="${next.route}" data-link data-project-link><span>Next</span><strong>${next.title}</strong></a></nav>`)
 }
 
 function initLoadingIndicator() {
@@ -578,9 +649,6 @@ function initCursor() {
   const cursor = document.createElement('div')
   cursor.className = 'ink-cursor'
   cursor.setAttribute('aria-hidden', 'true')
-  const label = document.createElement('span')
-  label.className = 'cursor-label'
-  cursor.appendChild(label)
   const dots = Array.from({ length: 1 }, (_, i) => {
     const dot = document.createElement('i')
     dot.className = 'cursor-dot'
@@ -601,9 +669,6 @@ function initCursor() {
   addEventListener('pointerleave', () => cursor.classList.remove('is-visible'))
   document.addEventListener('pointerover', event => {
     const target = event.target
-    const contextualLabel = target.closest('.image-viewer-close') ? 'CLOSE' : target.closest('.photo-item a, .scrap a') ? 'VIEW' : target.closest('[data-project-link]') ? 'OPEN' : target.closest('.project-index, .termino-web-carousel') ? 'DRAG' : ''
-    label.textContent = contextualLabel
-    cursor.classList.toggle('has-label', Boolean(contextualLabel))
     cursor.classList.toggle('is-link', Boolean(target.closest('a, button')))
   })
   const animate = () => {
@@ -617,7 +682,6 @@ function initCursor() {
       leaderX = dot.x
       leaderY = dot.y
     })
-    label.style.transform = `translate3d(${targetX + 14}px, ${targetY + 14}px, 0)`
     requestAnimationFrame(animate)
   }
   animate()
