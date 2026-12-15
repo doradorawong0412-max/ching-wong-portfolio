@@ -23,8 +23,8 @@ const projectData = [
   { title: 'Koya Nomono', type: 'Packaging development', cover: '/assets/projects/project-05.png', route: '/project-05' },
 ]
 
-const photographyOrder = [28,30,27,29,13,1,18,7,24,3,20,11,5,22,9,16,2,25,12,6,19,4,15,23,8,17,10,26,21,14]
-const photographySizes = ['five','four','five','seven','seven','five','four','four','four','five','seven','four','four','four','seven','five','four','four','four','five','seven','four','four','four','seven','five','four','seven','four','four']
+const photographyOrder = [28,30,27,29,13,31,18,40,24,3,20,11,5,22,9,16,32,25,12,6,19,4,33,34,8,17,10,26,21,14,35,37,36,38,39,41,42]
+const photographySizes = ['five','four','five','seven','seven','five','four','four','four','five','seven','four','four','four','seven','five','four','four','four','five','seven','four','four','four','seven','five','four','seven','four','four','five','seven','seven','five','four','four','four']
 const photographyCaptions = [
   'Mother and Son',
   'Getting out of here',
@@ -58,8 +58,23 @@ const photographyCaptions = [
   '尖東出口, 2021',
 ]
 const photographyLocations = ['','', 'Shanghai','Shanghai','Hong Kong','Taipei','Berlin','Shanghai','Shanghai','Poznan','Görlitz','Shanghai','','Hong Kong','','Zossen','Hong Kong','Zossen','','','', 'Shanghai','Hong Kong','','','','','Shanghai','Görlitz','Hong Kong']
+const newPhotos = {
+  31: { caption: '', location: '', alt: 'Portrait beneath a Ferris wheel' },
+  32: { caption: '', location: '', alt: 'Streetlights in fog' },
+  33: { caption: '', location: '', alt: 'Birds above bare trees' },
+  34: { caption: '', location: '', alt: 'Sailboat through a ferry window' },
+  35: { caption: '', location: '', alt: 'Laughing Buddha by a doorway' },
+  36: { caption: '', location: '', alt: 'Traffic crossing a bridge' },
+  37: { caption: '', location: '', alt: 'Inscribed stone by the sea' },
+  38: { caption: '', location: '', alt: 'Children on a paved court' },
+  39: { caption: '', location: '', alt: 'Chimneys above a hill' },
+  40: { caption: '', location: '', alt: 'Street carts in sunlight' },
+  41: { caption: '', location: '', alt: 'Bamboo scaffolding' },
+  42: { caption: '', location: '', alt: 'Houses across a field' },
+}
 const photographyMetadata = Object.fromEntries(photographyOrder.map((number, index) => {
   const file = `photo-${String(number).padStart(2, '0')}.jpg`
+  if (newPhotos[number]) return [file, newPhotos[number]]
   return [file, { caption: photographyCaptions[index], location: photographyLocations[index] }]
 }))
 
@@ -125,8 +140,8 @@ function home() {
 }
 
 function projects() {
-  const index = projectData.map(p => `<a class="project-text-row" href="${p.route}" data-link data-project-link><span>${p.title}</span><small>${p.type}</small></a>`).join('')
-  return `<main class="project-index-page project-editorial-index reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><a class="gallery-brand" href="/" data-link>ching.wong</a><section class="project-text-index about-style-project-list" aria-label="Selected projects"><h1>Projects</h1><div class="project-index-label"><span>Selected projects</span><span>2022—2026</span></div>${index}</section></main>${menu()}`
+  const index = projectData.map(p => `<p><a href="${p.route}" data-link data-project-link>${p.title}</a></p>`).join('')
+  return `<main class="reference-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><div class="reference-column"><a class="reference-brand" href="/" data-link>ching.wong</a><h1 class="reference-title editorial-title"><span class="heading-label">Projects</span></h1><div class="reference-body">${index}</div></div></main>${menu()}`
 }
 
 function terminoProject() {
@@ -148,10 +163,14 @@ function terminoProjectV2() {
     ['web-interview.png', 'TERMINO editorial interview page'],
     ['web-studio.png', 'TERMINO studio page'],
   ]
-  const wallpapers = ['atrium.jpg','table.png','kitchen.jpg','tk.jpg','atrium.jpg','kitchen.jpg']
-  const phoneSlides = [1,2,3,4].map((number, index) => `<figure class="scroll-sequence-item phone-sequence-item" data-wallpaper="/assets/termino/wallpapers/${wallpapers[index]}"><div class="phone-frame"><img src="/assets/termino/phone-screens/0${number}.jpg" alt="TERMINO mobile website screen ${number}"></div></figure>`).join('')
-  const desktopSlides = webSlides.map(([src, alt], index) => `<figure class="scroll-sequence-item desktop-sequence-item" data-wallpaper="/assets/termino/wallpapers/${wallpapers[index + 2]}"><img src="/assets/termino/${src}" alt="${alt}"></figure>`).join('')
-  return `<main class="termino-project-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><header class="termino-project-nav"><a class="reference-brand" href="/" data-link>ching.wong</a><a class="termino-project-back" href="/projects" data-link>All projects</a></header><section class="termino-project-intro"><h1>TERMINO.GMBH</h1><div><p>Furniture / Identity / Digital and physical applications.</p></div></section><section class="termino-print termino-print-first"><div class="termino-physical square-pair"><img src="/assets/termino/tape.jpg" alt="TERMINO branded packing tape"><img src="/assets/termino/tshirt.jpg" alt="TERMINO branded T-shirts and hang tags"></div><div class="termino-caption"><p class="project-meta">Branded tape / Garments / Print</p><p>Extending the existing identity into everyday brand touchpoints.</p></div></section><section class="scroll-sequence telefono-sequence" data-scroll-sequence style="--sequence-count:4" aria-label="TERMINO mobile website screens"><div class="scroll-sequence-sticky"><div class="scroll-sequence-wallpaper" aria-hidden="true"></div><div class="scroll-sequence-track">${phoneSlides}</div><span class="scroll-sequence-counter">01 / 04</span></div></section><section class="scroll-sequence termino-desktop-sequence" data-scroll-sequence style="--sequence-count:4" aria-label="TERMINO desktop website screens"><div class="scroll-sequence-sticky"><div class="scroll-sequence-wallpaper" aria-hidden="true"></div><div class="scroll-sequence-track">${desktopSlides}</div><span class="scroll-sequence-counter">01 / 04</span></div></section><section class="termino-instagram"><img src="/assets/termino/instagram.png" alt="TERMINO Instagram account and content system"><div class="termino-instagram-copy"><p class="project-meta">Digital communication / Social content / Web</p><p>Working within TERMINO’s existing identity, I developed and adapted visual assets across its communication channels.</p></div></section><section class="termino-motion"><img src="/assets/termino/design-market.gif" alt="Animated TERMINO Design Market graphic"></section><section class="termino-magazine square-pair"><img src="/assets/termino/magazine-01.png" alt="TERMINO Magazine Domestic Attitudes graphic"><img src="/assets/termino/magazine-02.png" alt="TERMINO Magazine Domestic Attitudes editorial graphic"></section><section class="termino-white-posts square-pair"><img src="/assets/termino/white-post-01.jpg" alt="TERMINO white social post for Studio Ludwig"><img src="/assets/termino/white-post-02.jpg" alt="TERMINO white social post about the system behind the space"></section><details class="project-wip"><summary>Work in progress <span>+</span></summary><section class="termino-process"><div class="termino-component-grid"><img src="/assets/termino/process/tape-kraft.png" alt="Kraft packing tape production specification"><img src="/assets/termino/process/tape-transparent.png" alt="Transparent packing tape production specification"><img src="/assets/termino/process/box-components.png" alt="TERMINO box graphics component specification"><div class="termino-component-copy"><p>Packaging components / Artwork preparation / Production specifications.</p></div></div><div class="termino-project-image termino-artboard"><img src="/assets/termino/cover.png" alt="TERMINO logo development artboards"><p>Typographic exploration / Early identity development.</p></div></section></details></main>${menu()}`
+  const events = ['Visitors around a kitchen island','Sculptures and a table lamp','Ceramics beside the hob','Arranging the shelving','Window reflections over TERMINO tape','Kitchen counter after dark']
+  const phoneScreenNumbers = [1, 2, 3, 4, 5, 7, 8, 9, 10]
+  const phoneSlides = phoneScreenNumbers.map((number, index) => `<figure class="scroll-sequence-item phone-sequence-item"><div class="phone-frame"><img src="/assets/termino/phone-screens/new/${String(number).padStart(2, '0')}.png" alt="TERMINO mobile story screen ${index + 1}"></div></figure>`).join('')
+  const inspirationScreens = Array.from({ length: 3 }, (_, index) => `<figure><div class="phone-frame"><img src="/assets/termino/inspiration-screens/${String(index + 1).padStart(2, '0')}.png" alt="TERMINO inspiration screen ${index + 1}"></div></figure>`).join('')
+  const screens = webSlides.map(([src,alt],i) => `<img src="/assets/termino/${src}" alt="${alt}" ${i ? 'hidden' : ''}>`).join('')
+  const choices = ['Home','Furniture','Interview','Studio'].map((name,i) => `<button aria-pressed="${i===0}" data-web>${name}</button>`).join('')
+  const photos = events.map((alt,i) => `<img loading="lazy" src="/assets/termino/event-${i+1}.jpg" alt="${alt}">`).join('')
+  return `<main class="termino-project-page reveal"><button class="menu-button" aria-label="Open navigation" aria-expanded="false">=</button><header class="termino-project-nav"><a class="reference-brand" href="/" data-link>ching.wong</a><a class="termino-project-back" href="/projects" data-link>All projects</a></header><section class="termino-project-intro"><h1>TERMINO.GMBH</h1><div><p>Furniture / Identity / Digital and physical applications.</p></div></section><section class="termino-print termino-print-first"><div class="termino-physical square-pair"><img src="/assets/termino/tape.jpg" alt="TERMINO branded packing tape"><img src="/assets/termino/tshirt.jpg" alt="TERMINO branded T-shirts and hang tags"></div><div class="termino-caption"><p class="project-meta">Branded tape / Garments / Print</p><p>Extending the existing identity into everyday brand touchpoints.</p></div></section><section class="scroll-sequence telefono-sequence" data-scroll-sequence style="--sequence-count:9" aria-label="TERMINO mobile story screens"><div class="scroll-sequence-sticky"><div class="scroll-sequence-track">${phoneSlides}</div><span class="scroll-sequence-counter">01 / 09</span></div></section><section class="web-study" aria-label="TERMINO website"><div>${choices}</div>${screens}</section><section class="event-study"><div>TERMINO / Photography <button aria-label="Previous photograph">←</button><button aria-label="Next photograph">→</button></div><div class="event-strip" tabindex="0" role="region" aria-label="TERMINO photographs">${photos}</div></section><section class="termino-motion"><img src="/assets/termino/design-market.gif" alt="Animated TERMINO Design Market graphic"></section><section class="termino-inspiration-grid" aria-label="TERMINO inspiration mobile screens">${inspirationScreens}</section><section class="termino-editorial-phones" aria-label="TERMINO Domestic Attitudes and editorial screens"><figure><img src="/assets/termino/magazine-01.png" alt="TERMINO Magazine Domestic Attitudes graphic"></figure><figure><img src="/assets/termino/magazine-02.png" alt="TERMINO Magazine Domestic Attitudes editorial graphic"></figure><figure><img src="/assets/termino/white-post-01.jpg" alt="TERMINO white social post for Studio Ludwig"></figure><figure><img src="/assets/termino/white-post-02.jpg" alt="TERMINO white social post about the system behind the space"></figure></section><details class="project-wip"><summary>Work in progress <span>+</span></summary><section class="termino-process"><div class="termino-component-grid"><img src="/assets/termino/process/tape-kraft.png" alt="Kraft packing tape production specification"><img src="/assets/termino/process/tape-transparent.png" alt="Transparent packing tape production specification"><img src="/assets/termino/process/box-components.png" alt="TERMINO box graphics component specification"><div class="termino-component-copy"><p>Packaging components / Artwork preparation / Production specifications.</p></div></div><div class="termino-project-image termino-artboard"><img src="/assets/termino/cover.png" alt="TERMINO logo development artboards"><p>Typographic exploration / Early identity development.</p></div></section></details></main>${menu()}`
 }
 
 function projectDetail(number) {
@@ -182,7 +201,7 @@ function photography() {
     const file = String(number).padStart(2, '0')
     const filename = `photo-${file}.jpg`
     const metadata = photographyMetadata[filename]
-    return `<figure class="photo-item photo-item--${photographySizes[index]}" data-location="${metadata.location}"><a href="/assets/photography/${filename}" target="_blank" rel="noopener" data-photo-file="${filename}"><img src="/assets/photography/${filename}" alt="${metadata.caption || 'Untitled photograph'}" loading="lazy"></a>${metadata.caption ? `<figcaption class="photo-caption">${metadata.caption}</figcaption>` : '<figcaption class="photo-caption" aria-hidden="true"></figcaption>'}</figure>`
+    return `<figure class="photo-item photo-item--${photographySizes[index]}" data-location="${metadata.location}"><a href="/assets/photography/${filename}" target="_blank" rel="noopener" data-photo-file="${filename}"><img src="/assets/photography/${filename}" alt="${metadata.alt || metadata.caption || 'Untitled photograph'}" loading="lazy"></a>${metadata.caption ? `<figcaption class="photo-caption">${metadata.caption}</figcaption>` : '<figcaption class="photo-caption" aria-hidden="true"></figcaption>'}</figure>`
   }).join('')
   const locations = [...new Set(Object.values(photographyMetadata).map(item => item.location).filter(Boolean))]
   return shell(`<section class="photo-intro"><h1 class="editorial-title"><span class="heading-label">Photography</span></h1><div class="photo-controls"><div class="view-toggle" aria-label="Photography view"><button type="button" data-photo-view="gallery" aria-pressed="true">Gallery</button><span>/</span><button type="button" data-photo-view="contact" aria-pressed="false">Contact Sheet</button></div><div class="photo-filters" aria-label="Filter photographs by location"><button type="button" data-photo-filter="all" aria-pressed="true">All</button>${locations.map(location => `<button type="button" data-photo-filter="${location}" aria-pressed="false">${location}</button>`).join('')}</div></div></section><section class="photo-gallery" data-photo-view="gallery" aria-label="Photography collection">${photos}</section>`)
@@ -364,7 +383,7 @@ function applyLanguage() {
   }
   const title = document.querySelector('.reference-title')
   if (title) {
-    const titleText = document.body.dataset.page === 'about' ? text.about : text.contact
+    const titleText = document.body.dataset.page === 'projects' ? text.nav[1] : document.body.dataset.page === 'about' ? text.about : text.contact
     title.setAttribute('aria-label', titleText)
     const label = title.querySelector('.heading-label')
     if (label) label.textContent = titleText
@@ -489,6 +508,15 @@ function initNameScramble() {
 }
 
 function bind() {
+  const choices = document.querySelectorAll('[data-web]')
+  choices.forEach((button,i) => button.onclick = () => {
+    choices.forEach((choice,j) => choice.setAttribute('aria-pressed',String(i===j)))
+    document.querySelectorAll('.web-study img').forEach((img,j) => img.hidden = i!==j)
+  })
+  const strip = document.querySelector('.event-strip')
+  document.querySelectorAll('.event-study button').forEach((button,i) => button.onclick = () => {
+    strip.scrollBy({left:(i ? 1 : -1)*(strip.children[1].offsetLeft-strip.children[0].offsetLeft),behavior:'smooth'})
+  })
   document.querySelectorAll('[data-link]').forEach(link => link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     if (link.matches('[data-project-link]')) {
