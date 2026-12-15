@@ -1803,13 +1803,12 @@ h1, h2, h3, .display, .editorial-title { font-family: "Helvetica Neue", Helvetic
 body[data-page="projects"] { --paper:#090909; --ink:#f2f1ed; }
 .reference-body [data-project-link]:hover { text-decoration:underline; text-underline-offset:.18em }
 .web-study,.event-study {margin:clamp(3rem,8vw,9rem) var(--site-margin); min-width:0}
-.web-study > div,.event-study > div:first-child {display:flex;align-items:center;gap:clamp(.65rem,2vw,2rem);font-size:clamp(.78rem,2.9vw,1rem)}
-.web-study button,.event-study button {background:none;border:none;color:inherit;font:inherit;padding:.9rem 0}
-.web-study button[aria-pressed=true] {text-decoration:underline;text-underline-offset:.3em}
+.web-study > div {display:flex;align-items:center;gap:clamp(.65rem,2vw,2rem);font-size:clamp(.78rem,2.9vw,1rem)}
+.web-study button {background:none;border:none;color:inherit;font:inherit;padding:.9rem 0}
+.web-study button {color:var(--accent)}
+.web-study button:is(:hover,:focus-visible,[aria-pressed=true]) {text-decoration:line-through;text-decoration-thickness:1px}
 .web-study img {width:100%;height:auto;display:block}
 .web-study img[hidden] {display:none}
-.event-study button:first-child {margin-left:auto}
-.event-study button {font-size:1.35rem;min-width:40px}
 .event-strip {display:grid;grid-auto-flow:column;grid-auto-columns:30%;gap:var(--grid-gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .event-strip img {display:block;width:100%;height:auto;aspect-ratio:3/4;scroll-snap-align:start}
 @media(max-width:760px){.event-strip {grid-auto-columns:78%}}
